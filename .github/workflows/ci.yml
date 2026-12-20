@@ -69,6 +69,11 @@ jobs:
             if (m.host_permissions?.length) fail("Chrome manifest declares host_permissions; this extension must declare none");
           '
 
+      # The e2e build's clock seam (src/clock.ts) must be compiled out of the
+      # bundles that ship.
+      - name: No test clock seam in the shipped bundles
+        run: '! grep -l __zeroTabboxClockOffsetMs dist/chrome/background.js dist/firefox/background.js'
+
       - name: Upload built extensions
         uses: actions/upload-artifact@v7
         with:
@@ -76,3 +81,28 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 14
+
+  e2e:
+    name: End-to-end (Chrome for Testing, Firefox)
+    runs-on: ubuntu-latest
+    # A run waits for real cutoffs: about three minutes, plus the downloads.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # Chrome for Testing, not the runner's Google Chrome: branded Chrome
+      # 137+ ignores --load-extension (e2e/README.md).
+      - name: Install Chrome for Testing and Firefox
+        run: |
+          echo "CHROME_PATH=$(bunx @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/browsers" --format '{{path}}')" >> "$GITHUB_ENV"
+          echo "FIREFOX_PATH=$(bunx @puppeteer/browsers install firefox@stable --path "$RUNNER_TEMP/browsers" --format '{{path}}')" >> "$GITHUB_ENV"
+
+      - name: End-to-end tests
+        run: bun run test:e2e

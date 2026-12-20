@@ -18,6 +18,7 @@
     "store:capture": "bun store/capture.mjs",
     "store:compose": "bun store/compose.mjs",
     "test": "bun scripts/run-tests.mjs",
+    "test:e2e": "bun scripts/run-e2e.mjs",
     "typecheck": "tsc --noEmit",
     "lint:firefox": "addons-linter --warnings-as-errors dist/firefox",
     "verify": "bun run typecheck && bun run test && bun run build && bun run lint:firefox"
