@@ -1,0 +1,490 @@
+{
+  "popupChecking": {
+    "message": "Verificando o horário…"
+  },
+  "popupSettings": {
+    "message": "Configurações"
+  },
+  "popupTabsAtRisk_one": {
+    "message": "$COUNT$ guia fecha às",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupTabsAtRisk_many": {
+    "message": "$COUNT$ de guias fecham às",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupTabsAtRisk_other": {
+    "message": "$COUNT$ guias fecham às",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupTabsCloseAt": {
+    "message": "As guias fecham às"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Horário indisponível"
+  },
+  "popupNoCutoff": {
+    "message": "Nenhum horário de fechamento definido"
+  },
+  "popupEtaLessThanMinute": {
+    "message": "em menos de um minuto"
+  },
+  "popupEtaMinutes": {
+    "message": "em $MINUTES$ min",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "popupEtaHours": {
+    "message": "em $HOURS$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEtaHoursMinutes": {
+    "message": "em $HOURS$ h $MINUTES$ min",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      },
+      "minutes": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "popupCountdownLeft": {
+    "message": "faltam $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "04:37"
+      }
+    }
+  },
+  "popupBookmarkAllTabs": {
+    "message": "Adicionar todas as guias aos favoritos"
+  },
+  "popupBookmarkAll_one": {
+    "message": "Adicionar $COUNT$ guia aos favoritos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupBookmarkAll_many": {
+    "message": "Adicionar os $COUNT$ de guias aos favoritos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupBookmarkAll_other": {
+    "message": "Adicionar as $COUNT$ guias aos favoritos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupSavedTo": {
+    "message": "Salvo em"
+  },
+  "popupEndDayNow": {
+    "message": "Encerrar o dia agora"
+  },
+  "popupDayEnded": {
+    "message": "Dia encerrado"
+  },
+  "popupSweptUnit_one": {
+    "message": "guia fechada"
+  },
+  "popupSweptUnit_many": {
+    "message": "de guias fechadas"
+  },
+  "popupSweptUnit_other": {
+    "message": "guias fechadas"
+  },
+  "popupSweptNoteBookmarked": {
+    "message": "Todas foram para os favoritos antes. Sobrou uma janela limpa."
+  },
+  "popupNextCutoff": {
+    "message": "Próximo fechamento"
+  },
+  "popupBackToDay": {
+    "message": "Voltar ao dia"
+  },
+  "optionsPageTitle": {
+    "message": "Configurações do zero-tabbox"
+  },
+  "optionsIntro": {
+    "message": "Em cada horário de fechamento, todas as guias fecham. Nada é salvo. Adicione o que importa aos favoritos antes."
+  },
+  "optionsAcceptNote": {
+    "message": "Suas guias não vão fechar até você aceitar os termos."
+  },
+  "optionsCutoffsTitle": {
+    "message": "Horários de fechamento"
+  },
+  "optionsAddCutoff": {
+    "message": "Adicionar horário"
+  },
+  "optionsCutoffAriaLabel": {
+    "message": "Fechamento $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "optionsRemoveCutoffAriaLabel": {
+    "message": "Remover o horário de fechamento $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsCutoffNotSet": {
+    "message": "não definido"
+  },
+  "optionsErrorTooFew_one": {
+    "message": "Mantenha pelo menos $COUNT$ horário de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFew_many": {
+    "message": "Mantenha pelo menos $COUNT$ de horários de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFew_other": {
+    "message": "Mantenha pelo menos $COUNT$ horários de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_one": {
+    "message": "Mantenha pelo menos $COUNT$ horário de fechamento. A programação não pode ficar vazia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_many": {
+    "message": "Mantenha pelo menos $COUNT$ de horários de fechamento. A programação não pode ficar vazia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_other": {
+    "message": "Mantenha pelo menos $COUNT$ horários de fechamento. A programação não pode ficar vazia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooMany_one": {
+    "message": "Você pode ter no máximo $COUNT$ horário de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooMany_many": {
+    "message": "Você pode ter no máximo $COUNT$ de horários de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooMany_other": {
+    "message": "Você pode ter no máximo $COUNT$ horários de fechamento.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorDuplicate": {
+    "message": "$VALUE$ já está na lista.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsErrorDuplicateFallback": {
+    "message": "Esse horário"
+  },
+  "optionsErrorFormat": {
+    "message": "$VALUE$ não é um horário válido. Use HH:MM.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "25:00"
+      }
+    }
+  },
+  "optionsErrorFormatFallback": {
+    "message": "Esse valor"
+  },
+  "optionsErrorEmptyCutoff": {
+    "message": "Todo fechamento precisa de um horário."
+  },
+  "optionsErrorNoticeRange": {
+    "message": "O aviso deve ficar entre $MIN$ e $MAX$ minutos.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "0"
+      },
+      "max": {
+        "content": "$2",
+        "example": "60"
+      }
+    }
+  },
+  "optionsErrorSaveFailed": {
+    "message": "Não foi possível salvar suas configurações."
+  },
+  "optionsErrorAcceptFailed": {
+    "message": "Não foi possível salvar seu aceite. Tente novamente."
+  },
+  "optionsNoticeLabel": {
+    "message": "Contagem regressiva no ícone"
+  },
+  "optionsNoticeSummaryOff": {
+    "message": "sem aviso"
+  },
+  "optionsNoticeSummary": {
+    "message": "$MINUTES$ min antes",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "optionsNoticeOptionOffAriaLabel": {
+    "message": "Sem aviso"
+  },
+  "optionsNoticeOptionAriaLabel_one": {
+    "message": "$COUNT$ minuto antes do fechamento",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_many": {
+    "message": "$COUNT$ de minutos antes do fechamento",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_other": {
+    "message": "$COUNT$ minutos antes do fechamento",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsNotifyLabel": {
+    "message": "Notificação do sistema"
+  },
+  "optionsNotifyHint": {
+    "message": "Uma notificação quando a contagem começa. Sem adiar."
+  },
+  "optionsAutoBookmarkLabel": {
+    "message": "Adicionar tudo aos favoritos antes"
+  },
+  "optionsAutoBookmarkHint": {
+    "message": "Salva cada guia aberta numa pasta de favoritos com data e depois fecha tudo."
+  },
+  "optionsKeepPinnedLabel": {
+    "message": "Manter guias fixadas"
+  },
+  "optionsKeepPinnedHint": {
+    "message": "Guias fixadas sobrevivem a todo fechamento."
+  },
+  "optionsStatsTitle": {
+    "message": "Desde a instalação"
+  },
+  "optionsStatTabsClosed": {
+    "message": "guias fechadas"
+  },
+  "optionsStatLastSweep": {
+    "message": "último fechamento"
+  },
+  "optionsLanguageLabel": {
+    "message": "Idioma"
+  },
+  "optionsLanguageAuto": {
+    "message": "Automático"
+  },
+  "optionsLanguageEnglish": {
+    "message": "English"
+  },
+  "optionsLanguageUkrainian": {
+    "message": "Українська"
+  },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
+  "onboardingHeadline": {
+    "message": "Todas as guias fecham às $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingWhy": {
+    "message": "Cada guia deixada para depois prende um pedaço da sua atenção."
+  },
+  "onboardingLede": {
+    "message": "Favoritos são o único jeito de guardar uma página."
+  },
+  "onboardingLedeTerms": {
+    "message": "Leia os termos antes de ficar com a extensão."
+  },
+  "onboardingTerm1": {
+    "message": "Vale para todas as guias de todas as janelas normais — sem desfazer, sem adiar, sem exceção por guia."
+  },
+  "onboardingTerm2": {
+    "message": "Fechar o navegador não adianta. Um fechamento perdido acontece na próxima inicialização."
+  },
+  "onboardingTerm3": {
+    "message": "Nenhum dado é coletado — tudo fica no seu dispositivo."
+  },
+  "onboardingAccept": {
+    "message": "Entendi. Começar às $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingPickTime": {
+    "message": "Mudar horário"
+  },
+  "onboardingDecline": {
+    "message": "Não quero isso — desinstalar a extensão"
+  },
+  "noticeTitle": {
+    "message": "Todas as guias fecham às $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "noticeMessage_one": {
+    "message": "Falta $COUNT$ minuto. Adicione aos favoritos o que precisar — nada é salvo.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "noticeMessage_many": {
+    "message": "Faltam $COUNT$ de minutos. Adicione aos favoritos o que precisar — nada é salvo.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "noticeMessage_other": {
+    "message": "Faltam $COUNT$ minutos. Adicione aos favoritos o que precisar — nada é salvo.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "extDescription": {
+    "message": "Fecha todas as guias no horário que você define. A bagunça de ontem para de custar sua atenção e sua RAM."
+  },
+  "commandEndDayNow": {
+    "message": "Encerrar o dia agora: fechar todas as guias"
+  }
+}

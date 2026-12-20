@@ -325,6 +325,21 @@
   "optionsLanguageUkrainian": {
     "message": "Українська"
   },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
   "onboardingHeadline": {
     "message": "Every tab closes at $TIME$.",
     "placeholders": {

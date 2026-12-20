@@ -24,7 +24,12 @@
 import { api } from './platform';
 import { getSettings } from './storage';
 import type { Locale, LocaleSetting } from './types';
+import deMessages from '../_locales/de/messages.json';
 import enMessages from '../_locales/en/messages.json';
+import esMessages from '../_locales/es/messages.json';
+import frMessages from '../_locales/fr/messages.json';
+import plMessages from '../_locales/pl/messages.json';
+import ptBrMessages from '../_locales/pt_BR/messages.json';
 import ukMessages from '../_locales/uk/messages.json';
 
 export type { Locale, LocaleSetting } from './types';
@@ -45,6 +50,26 @@ type Catalog = Readonly<Record<string, CatalogEntry | undefined>>;
 const CATALOGS: Readonly<Record<Locale, Catalog>> = {
   en: enMessages as Catalog,
   uk: ukMessages as Catalog,
+  de: deMessages as Catalog,
+  es: esMessages as Catalog,
+  fr: frMessages as Catalog,
+  pl: plMessages as Catalog,
+  pt_BR: ptBrMessages as Catalog,
+};
+
+/**
+ * Which catalog `'auto'` picks for a browser language, keyed by its primary
+ * subtag. Every Portuguese browser gets `pt_BR`: a reader in Portugal follows
+ * Brazilian copy more easily than the English fallback.
+ */
+const BY_LANGUAGE: Readonly<Record<string, Locale>> = {
+  en: 'en',
+  uk: 'uk',
+  de: 'de',
+  es: 'es',
+  fr: 'fr',
+  pl: 'pl',
+  pt: 'pt_BR',
 };
 
 /**
@@ -78,9 +103,9 @@ function browserUiLanguage(): string {
 /**
  * Resolves the `locale` setting to the locale the UI will actually render in.
  *
- * `'auto'` is a prefix test, not equality: the browser reports `uk` on some
- * builds and `uk-UA` on others, so matching the exact tag would leave half of
- * Ukrainian users on English.
+ * `'auto'` matches the primary language subtag, not the whole tag: the browser
+ * reports `uk` on some builds and `uk-UA` on others, so matching the exact tag
+ * would leave half of Ukrainian users on English.
  *
  * @param setting the stored setting
  * @param uiLanguage the browser UI language; defaults to the platform lookup.
@@ -88,8 +113,9 @@ function browserUiLanguage(): string {
  * @returns the locale to render in — always one we have a catalog for
  */
 export function resolveLocale(setting: LocaleSetting, uiLanguage = browserUiLanguage()): Locale {
-  if (setting === 'en' || setting === 'uk') return setting;
-  return uiLanguage.toLowerCase().startsWith('uk') ? 'uk' : 'en';
+  if (setting !== 'auto') return setting;
+  const language = uiLanguage.toLowerCase().split(/[-_]/, 1)[0] ?? '';
+  return BY_LANGUAGE[language] ?? 'en';
 }
 
 /** The locale the UI is currently rendering in. `'en'` before {@link initI18n}. */
@@ -98,12 +124,15 @@ export function activeLocale(): Locale {
 }
 
 /**
- * The BCP-47 tag for `Intl` and `toLocaleString`. Identity today, but every
- * formatting call site goes through it, so a locale id that is not a valid tag
- * has one place to be mapped.
+ * The BCP-47 tag for `Intl` and `toLocaleString`. Every formatting call site
+ * goes through it, because a locale id is a `_locales` folder name and
+ * `pt_BR` is not a valid tag.
+ *
+ * The region is load-bearing for plurals, not just for formatting: `pt-BR`
+ * selects `one` for 0 and 1, `pt-PT` only for 1.
  */
 export function localeTag(locale: Locale): string {
-  return locale;
+  return locale.replace('_', '-');
 }
 
 /**

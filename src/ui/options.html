@@ -133,9 +133,10 @@
         <!--
           The language row (design.md D14): it sets `locale`, which only this UI
           reads — chrome://extensions keeps following the browser's own UI
-          language, and nothing here can change that. The two language names are
-          endonyms, so their keys hold the same string in both catalogs; an
-          English speaker hunting for Ukrainian looks for «Українська».
+          language, and nothing here can change that. The language names are
+          endonyms, so each key holds the same string in every catalog — someone
+          stuck in a language they cannot read looks for their own name for
+          theirs. Sorted by that name, so no language is ranked by ours.
         -->
         <div class="field">
           <span class="field-text">
@@ -144,7 +145,12 @@
           <span class="select-wrap">
             <select id="locale" class="select">
               <option value="auto" data-i18n="optionsLanguageAuto">Auto</option>
+              <option value="de" data-i18n="optionsLanguageGerman">Deutsch</option>
               <option value="en" data-i18n="optionsLanguageEnglish">English</option>
+              <option value="es" data-i18n="optionsLanguageSpanish">Español</option>
+              <option value="fr" data-i18n="optionsLanguageFrench">Français</option>
+              <option value="pl" data-i18n="optionsLanguagePolish">Polski</option>
+              <option value="pt_BR" data-i18n="optionsLanguagePortuguese">Português (Brasil)</option>
               <option value="uk" data-i18n="optionsLanguageUkrainian">Українська</option>
             </select>
           </span>

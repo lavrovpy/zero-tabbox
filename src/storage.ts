@@ -14,7 +14,7 @@
  */
 import { isValidHhMm } from './cutoff';
 import { api } from './platform';
-import { DEFAULT_SETTINGS, LIMITS, STORAGE_VERSION } from './types';
+import { DEFAULT_SETTINGS, LIMITS, LOCALES, STORAGE_VERSION } from './types';
 import type { LastSweep, LocaleSetting, Settings, Stats, StorageShape } from './types';
 
 /**
@@ -176,9 +176,9 @@ function mergeSettings(stored: unknown): Settings {
   };
 }
 
-/** Whether `value` is one of the three locale settings (design.md D14). */
-function isLocaleSetting(value: unknown): value is LocaleSetting {
-  return value === 'auto' || value === 'en' || value === 'uk';
+/** Whether `value` is `'auto'` or a shipped locale (design.md D14). */
+export function isLocaleSetting(value: unknown): value is LocaleSetting {
+  return value === 'auto' || (LOCALES as readonly unknown[]).includes(value);
 }
 
 /** Whether `value` is a whole number of minutes inside the allowed notice range. */

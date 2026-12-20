@@ -27,6 +27,7 @@ import {
   getSettings,
   getStats,
   isAccepted,
+  isLocaleSetting,
   markAccepted,
   setSettings,
 } from '../storage';
@@ -125,7 +126,7 @@ function cutoffValues(): string[] {
  */
 function selectedLocale(): LocaleSetting {
   const value = localeSelect.value;
-  return value === 'auto' || value === 'en' || value === 'uk' ? value : saved.locale;
+  return isLocaleSetting(value) ? value : saved.locale;
 }
 
 /**

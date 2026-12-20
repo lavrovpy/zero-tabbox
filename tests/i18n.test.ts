@@ -3,9 +3,10 @@
  * (design.md D14, `src/i18n.ts`).
  *
  * These are guards, not examples. Nothing here asserts that a particular
- * Ukrainian sentence is good — no test can — but a key forgotten in `uk`, a
- * missing plural form, a dropped `$COUNT$` and a renamed key can all be caught
- * mechanically, and each is otherwise invisible until a user sees it.
+ * translated sentence is good — no test can — but a key forgotten in one
+ * catalog, a missing plural form, a dropped `$COUNT$`, a renamed key and a
+ * description the store will truncate can all be caught mechanically, and each
+ * is otherwise invisible until a user sees it.
  *
  * The catalogs are imported the way `src/i18n.ts` imports them, so these tests
  * read exactly the bytes the bundle would carry.
@@ -13,8 +14,13 @@
 import { describe, expect, it } from 'bun:test';
 
 import { localeTag, resolveLocale } from '../src/i18n';
-import type { Locale } from '../src/types';
+import { LOCALES as SHIPPED_LOCALES, type Locale } from '../src/types';
+import deMessages from '../_locales/de/messages.json';
 import enMessages from '../_locales/en/messages.json';
+import esMessages from '../_locales/es/messages.json';
+import frMessages from '../_locales/fr/messages.json';
+import plMessages from '../_locales/pl/messages.json';
+import ptBrMessages from '../_locales/pt_BR/messages.json';
 import ukMessages from '../_locales/uk/messages.json';
 
 /**
@@ -30,9 +36,31 @@ type Catalog = Readonly<Record<string, CatalogEntry | undefined>>;
 const CATALOGS: Readonly<Record<Locale, Catalog>> = {
   en: enMessages as unknown as Catalog,
   uk: ukMessages as unknown as Catalog,
+  de: deMessages as unknown as Catalog,
+  es: esMessages as unknown as Catalog,
+  fr: frMessages as unknown as Catalog,
+  pl: plMessages as unknown as Catalog,
+  pt_BR: ptBrMessages as unknown as Catalog,
 };
 
 const LOCALES = Object.keys(CATALOGS) as Locale[];
+
+/**
+ * The integers every plural check samples.
+ *
+ * 0..200 is well past the point where the pattern repeats (Ukrainian's and
+ * Polish's rules turn on the last two digits) and covers the cases a
+ * hand-written list gets wrong: for `uk`, 0 → many, 21 → one, 22 → few.
+ *
+ * The millions are not padding. CLDR gives `es`, `fr` and `pt` a `many` form
+ * for exact millions ("1000000 de pestañas"), which no count below 1,000,000
+ * ever selects — a 0..200 sweep reports those languages as `one`/`other` and
+ * passes a catalog that is missing a form.
+ */
+const SAMPLE: readonly number[] = [
+  ...Array.from({ length: 201 }, (_, n) => n),
+  1_000, 1_001, 10_000, 100_000, 1_000_000, 1_000_001, 2_000_000, 10_000_000, 1_000_000_000,
+];
 
 /**
  * Every CLDR plural category, in the order `Intl` names them.
@@ -73,11 +101,18 @@ function tokensIn(message: string): Set<string> {
 describe('key parity between the catalogs', () => {
   /**
    * NOT a set comparison of raw keys: `uk` legitimately carries more keys than
-   * `en`, because Ukrainian needs a third form (`few`) in every plural group.
+   * `en`, because Ukrainian needs a third form (`few`) in every plural group —
+   * and `es`, `fr`, `pl` and `pt_BR` carry a third form each as well.
    * Comparing singletons key by key and plural groups by GROUP NAME keeps the
    * check strict without failing on real grammar; the forms inside each group
    * are the next describe's job.
    */
+  it('ships a catalog for every locale the settings accept', () => {
+    // `Record<Locale, Catalog>` already forces this at compile time; this is
+    // the runtime half, against the list storage and the picker validate with.
+    expect([...LOCALES].sort()).toEqual([...SHIPPED_LOCALES].sort());
+  });
+
   it('defines the same singleton keys in every locale', () => {
     const reference = singletons(CATALOGS.en);
     for (const locale of LOCALES) {
@@ -98,18 +133,14 @@ describe('key parity between the catalogs', () => {
 
 describe('plural completeness', () => {
   /**
-   * 0..200 is well past the point where the pattern repeats (Ukrainian's rule
-   * turns on the last two digits) and covers the cases a hand-written list gets
-   * wrong: for `uk`, 0 → many, 21 → one, 22 → few.
-   *
    * The "no more" half of the comparison matters as much as "no fewer": a
    * `_other` sitting in the Ukrainian catalog would be dead weight that `t()`
    * reaches only for a non-integer count, i.e. never, and would quietly rot.
    */
-  const requiredForms = (locale: Locale): Set<string> =>
-    new Set(
-      Array.from({ length: 201 }, (_, n) => new Intl.PluralRules(localeTag(locale)).select(n)),
-    );
+  const requiredForms = (locale: Locale): Set<string> => {
+    const rules = new Intl.PluralRules(localeTag(locale));
+    return new Set(SAMPLE.map((n) => rules.select(n)));
+  };
 
   for (const locale of LOCALES) {
     it(`${locale} defines exactly the forms Intl.PluralRules selects`, () => {
@@ -121,11 +152,20 @@ describe('plural completeness', () => {
     });
   }
 
-  it('agrees with the documented facts about uk and en', () => {
+  it('agrees with the documented facts about every shipped locale', () => {
     // Not a substitute for the computed check above — a canary for the day a
     // runtime's CLDR data changes under us, which would silently relax it.
-    expect(requiredForms('uk')).toEqual(new Set(['one', 'few', 'many']));
     expect(requiredForms('en')).toEqual(new Set(['one', 'other']));
+    expect(requiredForms('de')).toEqual(new Set(['one', 'other']));
+    expect(requiredForms('uk')).toEqual(new Set(['one', 'few', 'many']));
+    expect(requiredForms('pl')).toEqual(new Set(['one', 'few', 'many']));
+    expect(requiredForms('es')).toEqual(new Set(['one', 'many', 'other']));
+    expect(requiredForms('fr')).toEqual(new Set(['one', 'many', 'other']));
+    expect(requiredForms('pt_BR')).toEqual(new Set(['one', 'many', 'other']));
+    // Why the `pt_BR` → `pt-BR` mapping in localeTag() matters: the bare
+    // folder name is not a tag, and `pt-PT` would drop 0 out of `one`.
+    expect(new Intl.PluralRules(localeTag('pt_BR')).select(0)).toBe('one');
+    expect(new Intl.PluralRules('pt-PT').select(0)).toBe('other');
   });
 });
 
@@ -185,7 +225,7 @@ describe('placeholder parity', () => {
       // How many integers each form covers — 1 means "this form names one number".
       const reach = new Map<string, number>();
       const rules = new Intl.PluralRules(localeTag(locale));
-      for (let n = 0; n <= 200; n++) {
+      for (const n of SAMPLE) {
         const form = rules.select(n);
         reach.set(form, (reach.get(form) ?? 0) + 1);
       }
@@ -215,10 +255,60 @@ describe('placeholder parity', () => {
   });
 
   it('documents the one asymmetry that exists today', () => {
-    // If this fails because the Ukrainian copy changed, update the reasoning
-    // above; do not delete the test.
+    // If this fails because the copy changed, update the reasoning above; do
+    // not delete the test. `fr` and `pt_BR` have it too, for a different
+    // reason than `uk`: their `one` also covers 0.
     expect(tokensIn(CATALOGS.en.popupBookmarkAll_one!.message)).toEqual(new Set());
     expect(tokensIn(CATALOGS.uk.popupBookmarkAll_one!.message)).toEqual(new Set(['COUNT']));
+    expect(tokensIn(CATALOGS.fr.popupBookmarkAll_one!.message)).toEqual(new Set(['COUNT']));
+    expect(tokensIn(CATALOGS.pt_BR.popupBookmarkAll_one!.message)).toEqual(new Set(['COUNT']));
+  });
+});
+
+describe('what must not be translated, and what must fit', () => {
+  /**
+   * The brand and the bookmark folder are the same literal (design.md D14:
+   * `ROOT_FOLDER` stays `'zero-tabbox'`), so a translator who "localizes" one
+   * in the copy invites someone to localize the other in code.
+   */
+  it('keeps zero-tabbox verbatim wherever English names it', () => {
+    for (const [key, entry] of Object.entries(CATALOGS.en)) {
+      if (!entry?.message.includes('zero-tabbox')) continue;
+      for (const locale of LOCALES) {
+        expect(CATALOGS[locale][key]?.message, `${locale}: ${key}`).toContain('zero-tabbox');
+      }
+    }
+  });
+
+  it('names every language in the picker by its own name, in every catalog', () => {
+    // A user stuck in a language they cannot read has to find theirs.
+    const names = Object.keys(CATALOGS.en).filter(
+      (key) => /^optionsLanguage[A-Z]/.test(key) && key !== 'optionsLanguageLabel' && key !== 'optionsLanguageAuto',
+    );
+    expect(names.length).toBe(LOCALES.length);
+    for (const locale of LOCALES) {
+      for (const key of names) {
+        expect(CATALOGS[locale][key]?.message, `${locale}: ${key}`).toBe(CATALOGS.en[key]!.message);
+      }
+    }
+  });
+
+  it('offers exactly the shipped locales in the language picker', async () => {
+    const html = await Bun.file(`${import.meta.dir}/../src/ui/options.html`).text();
+    const select = /<select id="locale"[\s\S]*?<\/select>/.exec(html)?.[0] ?? '';
+    const values = [...select.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+    expect([...values].sort()).toEqual(['auto', ...LOCALES].sort());
+  });
+
+  it("keeps every manifest description within the Chrome Web Store's 132 characters", () => {
+    // The limit applies to the string the browser substitutes for
+    // `__MSG_extDescription__`, i.e. to every catalog, not only `en`. Counted in
+    // UTF-16 units like the store does; every shipped character is one unit.
+    for (const locale of LOCALES) {
+      const description = CATALOGS[locale].extDescription?.message ?? '';
+      expect(description.length, locale).toBeGreaterThan(0);
+      expect(description.length, locale).toBeLessThanOrEqual(132);
+    }
   });
 });
 
@@ -312,19 +402,35 @@ describe('no orphans, no dangling references', () => {
 
 describe('resolveLocale', () => {
   // The browser language is injected, so none of this needs an extension context.
-  it("follows the browser under 'auto', matching on prefix and case-insensitively", () => {
+  it("follows the browser under 'auto', matching case-insensitively", () => {
     expect(resolveLocale('auto', 'uk')).toBe('uk');
     expect(resolveLocale('auto', 'uk-UA')).toBe('uk');
     expect(resolveLocale('auto', 'UK')).toBe('uk');
     expect(resolveLocale('auto', 'en-US')).toBe('en');
   });
 
+  it("matches every shipped language on its primary subtag under 'auto'", () => {
+    expect(resolveLocale('auto', 'de')).toBe('de');
+    expect(resolveLocale('auto', 'de-AT')).toBe('de');
+    expect(resolveLocale('auto', 'es-419')).toBe('es');
+    expect(resolveLocale('auto', 'fr-CA')).toBe('fr');
+    expect(resolveLocale('auto', 'pl')).toBe('pl');
+    // Chrome reports `pt-BR`; some builds use the `_locales` spelling.
+    expect(resolveLocale('auto', 'pt-BR')).toBe('pt_BR');
+    expect(resolveLocale('auto', 'pt_BR')).toBe('pt_BR');
+    // Portugal gets the Brazilian catalog rather than English.
+    expect(resolveLocale('auto', 'pt-PT')).toBe('pt_BR');
+    expect(resolveLocale('auto', 'pt')).toBe('pt_BR');
+  });
+
   it('falls back to English when the browser language is unknown or unreadable', () => {
     // '' is exactly what browserUiLanguage() returns outside an extension
     // context, which is where these tests run. "Could not ask" must mean
-    // English, never a blank UI and never a guess at Ukrainian.
+    // English, never a blank UI and never a guess at another language.
     expect(resolveLocale('auto', '')).toBe('en');
-    expect(resolveLocale('auto', 'de-DE')).toBe('en');
+    expect(resolveLocale('auto', 'nl-NL')).toBe('en');
+    // A prefix is not a language: `plt` is Malagasy, not Polish.
+    expect(resolveLocale('auto', 'plt')).toBe('en');
     // Omitting the argument takes the default-parameter path into the platform
     // lookup, which under `bun test` lands on ''.
     expect(resolveLocale('auto')).toBe('en');
@@ -336,10 +442,11 @@ describe('resolveLocale', () => {
     expect(resolveLocale('en', 'uk-UA')).toBe('en');
     expect(resolveLocale('uk', '')).toBe('uk');
     expect(resolveLocale('en', 'uk')).toBe('en');
+    expect(resolveLocale('pt_BR', 'de-DE')).toBe('pt_BR');
   });
 
   it('only ever returns a locale we have a catalog for', () => {
-    for (const uiLanguage of ['uk', 'en', 'de-DE', 'ukrainian', 'zz', '']) {
+    for (const uiLanguage of ['uk', 'en', 'de-DE', 'pt-PT', 'ukrainian', 'zz', '']) {
       expect(CATALOGS[resolveLocale('auto', uiLanguage)]).toBeDefined();
     }
   });

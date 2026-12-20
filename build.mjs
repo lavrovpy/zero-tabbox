@@ -16,7 +16,7 @@
  *   dist/<browser>/ui/theme.css
  *   dist/<browser>/ui/fonts/*.woff2
  *   dist/<browser>/icons/icon{16,32,48,128}.png
- *   dist/<browser>/_locales/{en,uk}/messages.json
+ *   dist/<browser>/_locales/<locale>/messages.json
  *   dist/<browser>/manifest.json
  */
 import { cpSync, mkdirSync, readFileSync, rmSync, watch as fsWatch, writeFileSync } from 'node:fs';

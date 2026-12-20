@@ -1,0 +1,418 @@
+{
+  "popupChecking": {
+    "message": "Zeitplan wird geprüft…"
+  },
+  "popupSettings": {
+    "message": "Einstellungen"
+  },
+  "popupTabsAtRisk_one": {
+    "message": "$COUNT$ Tab schließt um",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupTabsAtRisk_other": {
+    "message": "$COUNT$ Tabs schließen um",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupTabsCloseAt": {
+    "message": "Tabs schließen um"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Zeitplan nicht verfügbar"
+  },
+  "popupNoCutoff": {
+    "message": "Keine Schließzeit festgelegt"
+  },
+  "popupEtaLessThanMinute": {
+    "message": "in weniger als einer Minute"
+  },
+  "popupEtaMinutes": {
+    "message": "in $MINUTES$ Min.",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "popupEtaHours": {
+    "message": "in $HOURS$ Std.",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEtaHoursMinutes": {
+    "message": "in $HOURS$ Std. $MINUTES$ Min.",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      },
+      "minutes": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "popupCountdownLeft": {
+    "message": "noch $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "04:37"
+      }
+    }
+  },
+  "popupBookmarkAllTabs": {
+    "message": "Lesezeichen für alle Tabs"
+  },
+  "popupBookmarkAll_one": {
+    "message": "Lesezeichen für den Tab"
+  },
+  "popupBookmarkAll_other": {
+    "message": "Lesezeichen für alle $COUNT$ Tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupSavedTo": {
+    "message": "Gespeichert in"
+  },
+  "popupEndDayNow": {
+    "message": "Tag jetzt beenden"
+  },
+  "popupDayEnded": {
+    "message": "Tag beendet"
+  },
+  "popupSweptUnit_one": {
+    "message": "Tab geschlossen"
+  },
+  "popupSweptUnit_other": {
+    "message": "Tabs geschlossen"
+  },
+  "popupSweptNoteBookmarked": {
+    "message": "Alle wurden vorher als Lesezeichen gespeichert. Übrig bleibt ein leeres Fenster."
+  },
+  "popupNextCutoff": {
+    "message": "Nächste Schließzeit"
+  },
+  "popupBackToDay": {
+    "message": "Zurück zum Tag"
+  },
+  "optionsPageTitle": {
+    "message": "zero-tabbox-Einstellungen"
+  },
+  "optionsIntro": {
+    "message": "Zu jeder Schließzeit werden alle Tabs geschlossen. Nichts wird aufbewahrt. Speichern Sie Wichtiges vorher als Lesezeichen."
+  },
+  "optionsAcceptNote": {
+    "message": "Ihre Tabs werden erst geschlossen, wenn Sie die Bedingungen akzeptieren."
+  },
+  "optionsCutoffsTitle": {
+    "message": "Schließzeiten"
+  },
+  "optionsAddCutoff": {
+    "message": "Zeit hinzufügen"
+  },
+  "optionsCutoffAriaLabel": {
+    "message": "Schließzeit $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "optionsRemoveCutoffAriaLabel": {
+    "message": "Schließzeit $TIME$ entfernen",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsCutoffNotSet": {
+    "message": "nicht festgelegt"
+  },
+  "optionsErrorTooFew_one": {
+    "message": "Behalten Sie mindestens $COUNT$ Schließzeit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFew_other": {
+    "message": "Behalten Sie mindestens $COUNT$ Schließzeiten.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_one": {
+    "message": "Behalten Sie mindestens $COUNT$ Schließzeit. Der Zeitplan darf nicht leer sein.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_other": {
+    "message": "Behalten Sie mindestens $COUNT$ Schließzeiten. Der Zeitplan darf nicht leer sein.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooMany_one": {
+    "message": "Sie können höchstens $COUNT$ Schließzeit festlegen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooMany_other": {
+    "message": "Sie können höchstens $COUNT$ Schließzeiten festlegen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorDuplicate": {
+    "message": "$VALUE$ steht bereits in der Liste.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsErrorDuplicateFallback": {
+    "message": "Diese Zeit"
+  },
+  "optionsErrorFormat": {
+    "message": "$VALUE$ ist keine gültige Uhrzeit. Verwenden Sie HH:MM.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "25:00"
+      }
+    }
+  },
+  "optionsErrorFormatFallback": {
+    "message": "Dieser Wert"
+  },
+  "optionsErrorEmptyCutoff": {
+    "message": "Jede Schließzeit braucht eine Uhrzeit."
+  },
+  "optionsErrorNoticeRange": {
+    "message": "Die Vorwarnung muss zwischen $MIN$ und $MAX$ Minuten liegen.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "0"
+      },
+      "max": {
+        "content": "$2",
+        "example": "60"
+      }
+    }
+  },
+  "optionsErrorSaveFailed": {
+    "message": "Die Einstellungen konnten nicht gespeichert werden."
+  },
+  "optionsErrorAcceptFailed": {
+    "message": "Ihre Zustimmung konnte nicht gespeichert werden. Versuchen Sie es erneut."
+  },
+  "optionsNoticeLabel": {
+    "message": "Countdown am Symbol beginnt"
+  },
+  "optionsNoticeSummaryOff": {
+    "message": "keine Warnung"
+  },
+  "optionsNoticeSummary": {
+    "message": "$MINUTES$ Min. vorher",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "optionsNoticeOptionOffAriaLabel": {
+    "message": "Keine Warnung"
+  },
+  "optionsNoticeOptionAriaLabel_one": {
+    "message": "$COUNT$ Minute vor der Schließzeit",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_other": {
+    "message": "$COUNT$ Minuten vor der Schließzeit",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsNotifyLabel": {
+    "message": "Systembenachrichtigung"
+  },
+  "optionsNotifyHint": {
+    "message": "Eine Benachrichtigung, wenn der Countdown beginnt. Kein Aufschieben."
+  },
+  "optionsAutoBookmarkLabel": {
+    "message": "Vorher alles als Lesezeichen speichern"
+  },
+  "optionsAutoBookmarkHint": {
+    "message": "Speichert jeden offenen Tab in einem Lesezeichenordner mit Datum und schließt dann alles."
+  },
+  "optionsKeepPinnedLabel": {
+    "message": "Angepinnte Tabs behalten"
+  },
+  "optionsKeepPinnedHint": {
+    "message": "Angepinnte Tabs überstehen jede Schließzeit."
+  },
+  "optionsStatsTitle": {
+    "message": "Seit der Installation"
+  },
+  "optionsStatTabsClosed": {
+    "message": "Tabs geschlossen"
+  },
+  "optionsStatLastSweep": {
+    "message": "beim letzten Mal"
+  },
+  "optionsLanguageLabel": {
+    "message": "Sprache"
+  },
+  "optionsLanguageAuto": {
+    "message": "Automatisch"
+  },
+  "optionsLanguageEnglish": {
+    "message": "English"
+  },
+  "optionsLanguageUkrainian": {
+    "message": "Українська"
+  },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
+  "onboardingHeadline": {
+    "message": "Jeder Tab schließt um $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingWhy": {
+    "message": "Jeder Tab, den Sie für später aufheben, bindet einen Teil Ihrer Aufmerksamkeit."
+  },
+  "onboardingLede": {
+    "message": "Nur ein Lesezeichen bewahrt eine Seite auf."
+  },
+  "onboardingLedeTerms": {
+    "message": "Lesen Sie die Bedingungen, bevor Sie die Erweiterung behalten."
+  },
+  "onboardingTerm1": {
+    "message": "Jeder Tab in jedem normalen Fenster ist betroffen – kein Rückgängig, kein Aufschieben, keine Ausnahmen für einzelne Tabs."
+  },
+  "onboardingTerm2": {
+    "message": "Den Browser zu beenden hilft nicht. Eine verpasste Schließzeit wird beim nächsten Start nachgeholt."
+  },
+  "onboardingTerm3": {
+    "message": "Es werden keine Daten erhoben – alles bleibt auf Ihrem Gerät."
+  },
+  "onboardingAccept": {
+    "message": "Verstanden. Um $TIME$ starten.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingPickTime": {
+    "message": "Uhrzeit ändern"
+  },
+  "onboardingDecline": {
+    "message": "Das will ich nicht – Erweiterung entfernen"
+  },
+  "noticeTitle": {
+    "message": "Alle Tabs schließen um $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "noticeMessage_one": {
+    "message": "Noch $COUNT$ Minute. Setzen Sie Lesezeichen für alles, was Sie brauchen – nichts wird aufbewahrt.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "noticeMessage_other": {
+    "message": "Noch $COUNT$ Minuten. Setzen Sie Lesezeichen für alles, was Sie brauchen – nichts wird aufbewahrt.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "extDescription": {
+    "message": "Schließt jeden Tab zu Ihrer täglichen Schließzeit. Das Chaos von gestern kostet Sie keine Aufmerksamkeit und keinen RAM mehr."
+  },
+  "commandEndDayNow": {
+    "message": "Tag jetzt beenden: alle Tabs schließen"
+  }
+}

@@ -71,7 +71,7 @@ asserts the absence of `host_permissions` on the Chrome manifest.
 | **Deceptive installation / unexpected behavior** | ✅ | The `accepted` gate in `reconcile.ts` means no alarm is armed and no automatic sweep runs until the user presses "I understand" on `ui/onboarding.html`, which states the whole contract including "no undo". |
 | **User data — Limited Use** | ✅ | Nothing is transmitted anywhere. `storage.local` holds exactly six keys (`version`, `settings`, `lastAutoCutoffId`, `lastSweep`, `stats`, `accepted`); nothing per-tab is ever written. Bookmarks are written to *the browser's* bookmark tree on explicit user action and never read back. |
 | **Content Security Policy** | ✅ | No `content_security_policy` override; the default MV3 policy applies. No inline `<script>` or inline event handlers in any of the three HTML pages — each loads one external `.js`. No `innerHTML`/`outerHTML` anywhere. |
-| **Manifest field limits** | ✅ | `name` 11 chars (limit 75); `version` `0.1.0` is a valid 1–4 part dotted integer. `description` is now the placeholder `__MSG_extDescription__`, which the browser substitutes — the limit applies to the *resolved* string, and both catalogs clear it: en 100 chars, uk 119 chars (limit 132). |
+| **Manifest field limits** | ✅ | `name` 11 chars (limit 75); `version` `0.1.0` is a valid 1–4 part dotted integer. `description` is now the placeholder `__MSG_extDescription__`, which the browser substitutes — the limit applies to the *resolved* string, and every catalog clears it — en 100, uk 119, de 125, es 106, fr 124, pl 118, pt_BR 105 chars (limit 132) — and `tests/i18n.test.ts` fails the build if one stops. |
 | **Icons** | ✅ | 16/32/48/128 present and dimensionally correct; 128×128 is the store-required size. |
 | **Keyboard commands** | ✅ | One command; `Alt+Shift+E` is a legal combination. Note that a collision with another extension is silent — the README already documents `chrome://extensions/shortcuts`. |
 | **Localization** | ✅ | `default_locale: "en"` with `_locales/en` and `_locales/uk` shipped in both packages. The placeholders (`__MSG_extDescription__`, `__MSG_commandEndDayNow__`) resolve in both catalogs, so no locale renders a raw `__MSG_*` token. Plural categories differ correctly per language (en `one`/`other`, uk `one`/`few`/`many`), which is why the catalogs are not key-for-key identical. See L1 for the listing-side consequence. |
@@ -206,7 +206,8 @@ Paste into the Privacy practices tab of the developer dashboard.
 > else. No scheduled close runs until the user has accepted the terms on the
 > page shown at install; the manual "End day now" button closes tabs when
 > pressed, which is what pressing it asks for. The interface is available in
-> English and Ukrainian; the language setting changes only which words are
+> English, German, Spanish, French, Polish, Brazilian Portuguese and Ukrainian;
+> the language setting changes only which words are
 > shown, never what closes or when.
 
 **Permission justifications**

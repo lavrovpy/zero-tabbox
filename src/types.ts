@@ -11,12 +11,19 @@
  */
 
 /**
- * The two shipped catalogs (`_locales/<lang>/messages.json`).
+ * The shipped catalogs, named exactly as their `_locales/<lang>/` folders.
  *
  * Defined here, not in `i18n.ts`, so the dependency arrow points one way:
- * `i18n.ts` → `storage.ts` → `types.ts`.
+ * `i18n.ts` → `storage.ts` → `types.ts`. A value, not just a type, because
+ * the stored setting is validated against it (`storage.ts`, `options.ts`).
+ *
+ * `pt_BR`, not `pt`: the Chrome Web Store accepts only `pt_BR` and `pt_PT`,
+ * and the copy is Brazilian (`guia`, not `separador`). It is also the one id
+ * that is not a valid BCP-47 tag — `localeTag()` maps it.
  */
-export type Locale = 'en' | 'uk';
+export const LOCALES = ['en', 'uk', 'de', 'es', 'fr', 'pl', 'pt_BR'] as const;
+
+export type Locale = (typeof LOCALES)[number];
 
 /** The stored `locale` setting: a fixed locale, or follow the browser. */
 export type LocaleSetting = 'auto' | Locale;

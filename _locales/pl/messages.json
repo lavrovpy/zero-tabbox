@@ -1,0 +1,484 @@
+{
+  "popupChecking": {
+    "message": "Sprawdzanie harmonogramu…"
+  },
+  "popupSettings": {
+    "message": "Ustawienia"
+  },
+  "popupTabsAtRisk_one": {
+    "message": "$COUNT$ karta zamknie się o",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupTabsAtRisk_few": {
+    "message": "$COUNT$ karty zamkną się o",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupTabsAtRisk_many": {
+    "message": "$COUNT$ kart zamknie się o",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupTabsCloseAt": {
+    "message": "Karty zamkną się o"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Harmonogram niedostępny"
+  },
+  "popupNoCutoff": {
+    "message": "Nie ustawiono godziny zamknięcia"
+  },
+  "popupEtaLessThanMinute": {
+    "message": "za mniej niż minutę"
+  },
+  "popupEtaMinutes": {
+    "message": "za $MINUTES$ min",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "popupEtaHours": {
+    "message": "za $HOURS$ godz.",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEtaHoursMinutes": {
+    "message": "za $HOURS$ godz. $MINUTES$ min",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      },
+      "minutes": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "popupCountdownLeft": {
+    "message": "zostało $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "04:37"
+      }
+    }
+  },
+  "popupBookmarkAllTabs": {
+    "message": "Dodaj wszystkie karty do zakładek"
+  },
+  "popupBookmarkAll_one": {
+    "message": "Dodaj kartę do zakładek"
+  },
+  "popupBookmarkAll_few": {
+    "message": "Dodaj $COUNT$ karty do zakładek",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupBookmarkAll_many": {
+    "message": "Dodaj $COUNT$ kart do zakładek",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupSavedTo": {
+    "message": "Zapisano w"
+  },
+  "popupEndDayNow": {
+    "message": "Zakończ dzień teraz"
+  },
+  "popupDayEnded": {
+    "message": "Dzień zakończony"
+  },
+  "popupSweptUnit_one": {
+    "message": "karta zamknięta"
+  },
+  "popupSweptUnit_few": {
+    "message": "karty zamknięte"
+  },
+  "popupSweptUnit_many": {
+    "message": "kart zamkniętych"
+  },
+  "popupSweptNoteBookmarked": {
+    "message": "Wszystkie najpierw trafiły do zakładek. Zostało jedno czyste okno."
+  },
+  "popupNextCutoff": {
+    "message": "Następne zamknięcie"
+  },
+  "popupBackToDay": {
+    "message": "Wróć do dnia"
+  },
+  "optionsPageTitle": {
+    "message": "Ustawienia zero-tabbox"
+  },
+  "optionsIntro": {
+    "message": "O każdej godzinie zamknięcia zamykają się wszystkie karty. Nic nie jest zapisywane. Dodaj ważne strony do zakładek przed zamknięciem."
+  },
+  "optionsAcceptNote": {
+    "message": "Twoje karty nie zostaną zamknięte, dopóki nie zaakceptujesz warunków."
+  },
+  "optionsCutoffsTitle": {
+    "message": "Godziny zamknięcia"
+  },
+  "optionsAddCutoff": {
+    "message": "Dodaj godzinę"
+  },
+  "optionsCutoffAriaLabel": {
+    "message": "Zamknięcie $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "optionsRemoveCutoffAriaLabel": {
+    "message": "Usuń godzinę zamknięcia $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsCutoffNotSet": {
+    "message": "nie ustawiono"
+  },
+  "optionsErrorTooFew_one": {
+    "message": "Zostaw co najmniej $COUNT$ godzinę zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFew_few": {
+    "message": "Zostaw co najmniej $COUNT$ godziny zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsErrorTooFew_many": {
+    "message": "Zostaw co najmniej $COUNT$ godzin zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_one": {
+    "message": "Zostaw co najmniej $COUNT$ godzinę zamknięcia. Harmonogram nie może być pusty.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_few": {
+    "message": "Zostaw co najmniej $COUNT$ godziny zamknięcia. Harmonogram nie może być pusty.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_many": {
+    "message": "Zostaw co najmniej $COUNT$ godzin zamknięcia. Harmonogram nie może być pusty.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooMany_one": {
+    "message": "Możesz mieć najwyżej $COUNT$ godzinę zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooMany_few": {
+    "message": "Możesz mieć najwyżej $COUNT$ godziny zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsErrorTooMany_many": {
+    "message": "Możesz mieć najwyżej $COUNT$ godzin zamknięcia.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorDuplicate": {
+    "message": "$VALUE$ jest już na liście.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsErrorDuplicateFallback": {
+    "message": "Ta godzina"
+  },
+  "optionsErrorFormat": {
+    "message": "$VALUE$ to nieprawidłowa godzina. Użyj formatu GG:MM.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "25:00"
+      }
+    }
+  },
+  "optionsErrorFormatFallback": {
+    "message": "Ta wartość"
+  },
+  "optionsErrorEmptyCutoff": {
+    "message": "Każde zamknięcie musi mieć godzinę."
+  },
+  "optionsErrorNoticeRange": {
+    "message": "Ostrzeżenie musi wynosić od $MIN$ do $MAX$ minut.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "0"
+      },
+      "max": {
+        "content": "$2",
+        "example": "60"
+      }
+    }
+  },
+  "optionsErrorSaveFailed": {
+    "message": "Nie udało się zapisać ustawień."
+  },
+  "optionsErrorAcceptFailed": {
+    "message": "Nie udało się zapisać zgody. Spróbuj ponownie."
+  },
+  "optionsNoticeLabel": {
+    "message": "Odliczanie na ikonie"
+  },
+  "optionsNoticeSummaryOff": {
+    "message": "bez ostrzeżenia"
+  },
+  "optionsNoticeSummary": {
+    "message": "$MINUTES$ min przed",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "optionsNoticeOptionOffAriaLabel": {
+    "message": "Bez ostrzeżenia"
+  },
+  "optionsNoticeOptionAriaLabel_one": {
+    "message": "$COUNT$ minuta przed zamknięciem",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_few": {
+    "message": "$COUNT$ minuty przed zamknięciem",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_many": {
+    "message": "$COUNT$ minut przed zamknięciem",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsNotifyLabel": {
+    "message": "Powiadomienie systemowe"
+  },
+  "optionsNotifyHint": {
+    "message": "Jedno powiadomienie na początku odliczania. Bez odkładania."
+  },
+  "optionsAutoBookmarkLabel": {
+    "message": "Najpierw wszystko do zakładek"
+  },
+  "optionsAutoBookmarkHint": {
+    "message": "Zapisuje każdą otwartą kartę w folderze zakładek z datą, a potem wszystko zamyka."
+  },
+  "optionsKeepPinnedLabel": {
+    "message": "Zachowaj przypięte karty"
+  },
+  "optionsKeepPinnedHint": {
+    "message": "Przypięte karty przetrwają każde zamknięcie."
+  },
+  "optionsStatsTitle": {
+    "message": "Od instalacji"
+  },
+  "optionsStatTabsClosed": {
+    "message": "zamkniętych kart"
+  },
+  "optionsStatLastSweep": {
+    "message": "ostatnio"
+  },
+  "optionsLanguageLabel": {
+    "message": "Język"
+  },
+  "optionsLanguageAuto": {
+    "message": "Automatycznie"
+  },
+  "optionsLanguageEnglish": {
+    "message": "English"
+  },
+  "optionsLanguageUkrainian": {
+    "message": "Українська"
+  },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
+  "onboardingHeadline": {
+    "message": "Każda karta zamknie się o $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingWhy": {
+    "message": "Każda karta odłożona na później zajmuje kawałek twojej uwagi."
+  },
+  "onboardingLede": {
+    "message": "Zakładki to jedyny sposób, by zachować stronę."
+  },
+  "onboardingLedeTerms": {
+    "message": "Przeczytaj warunki, zanim zdecydujesz się zostawić rozszerzenie."
+  },
+  "onboardingTerm1": {
+    "message": "Dotyczy to każdej karty w każdym zwykłym oknie — bez cofania, bez odkładania, bez wyjątków dla pojedynczych kart."
+  },
+  "onboardingTerm2": {
+    "message": "Zamknięcie przeglądarki nic nie da. Pominięte zamknięcie wykona się przy następnym uruchomieniu."
+  },
+  "onboardingTerm3": {
+    "message": "Żadne dane nie są zbierane — wszystko zostaje na twoim urządzeniu."
+  },
+  "onboardingAccept": {
+    "message": "Rozumiem. Zacznij o $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingPickTime": {
+    "message": "Zmień godzinę"
+  },
+  "onboardingDecline": {
+    "message": "Nie chcę tego — odinstaluj rozszerzenie"
+  },
+  "noticeTitle": {
+    "message": "Wszystkie karty zamkną się o $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "noticeMessage_one": {
+    "message": "Została $COUNT$ minuta. Dodaj do zakładek, co potrzebne — nic nie jest zapisywane.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "noticeMessage_few": {
+    "message": "Zostały $COUNT$ minuty. Dodaj do zakładek, co potrzebne — nic nie jest zapisywane.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "noticeMessage_many": {
+    "message": "Zostało $COUNT$ minut. Dodaj do zakładek, co potrzebne — nic nie jest zapisywane.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "extDescription": {
+    "message": "Zamyka wszystkie karty o wybranej przez ciebie godzinie. Wczorajszy bałagan przestaje zjadać twoją uwagę i pamięć RAM."
+  },
+  "commandEndDayNow": {
+    "message": "Zakończ dzień teraz: zamknij wszystkie karty"
+  }
+}

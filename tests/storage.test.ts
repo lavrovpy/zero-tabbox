@@ -194,6 +194,14 @@ describe('getSettings', () => {
     });
   });
 
+  it('keeps any shipped locale and drops one that is not a catalog', async () => {
+    store.settings = { locale: 'pt_BR' };
+    await expect(getSettings()).resolves.toMatchObject({ locale: 'pt_BR' });
+    // `pt` is a language, not a catalog: the folder is `pt_BR`.
+    store.settings = { locale: 'pt' };
+    await expect(getSettings()).resolves.toMatchObject({ locale: 'auto' });
+  });
+
   it('survives a wholly wrong stored type', async () => {
     for (const junk of ['nonsense', 42, null, []]) {
       store.settings = junk;

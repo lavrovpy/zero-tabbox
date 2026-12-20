@@ -1,0 +1,484 @@
+{
+  "popupChecking": {
+    "message": "Comprobando el horario…"
+  },
+  "popupSettings": {
+    "message": "Ajustes"
+  },
+  "popupTabsAtRisk_one": {
+    "message": "$COUNT$ pestaña se cierra a las",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupTabsAtRisk_many": {
+    "message": "$COUNT$ de pestañas se cierran a las",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupTabsAtRisk_other": {
+    "message": "$COUNT$ pestañas se cierran a las",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupTabsCloseAt": {
+    "message": "Las pestañas se cierran a las"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Horario no disponible"
+  },
+  "popupNoCutoff": {
+    "message": "No hay ninguna hora de cierre"
+  },
+  "popupEtaLessThanMinute": {
+    "message": "en menos de un minuto"
+  },
+  "popupEtaMinutes": {
+    "message": "en $MINUTES$ min",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "popupEtaHours": {
+    "message": "en $HOURS$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEtaHoursMinutes": {
+    "message": "en $HOURS$ h $MINUTES$ min",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      },
+      "minutes": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "popupCountdownLeft": {
+    "message": "quedan $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "04:37"
+      }
+    }
+  },
+  "popupBookmarkAllTabs": {
+    "message": "Añadir las pestañas a marcadores"
+  },
+  "popupBookmarkAll_one": {
+    "message": "Añadir la pestaña a marcadores"
+  },
+  "popupBookmarkAll_many": {
+    "message": "Añadir $COUNT$ de pestañas a marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupBookmarkAll_other": {
+    "message": "Añadir $COUNT$ pestañas a marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupSavedTo": {
+    "message": "Guardado en"
+  },
+  "popupEndDayNow": {
+    "message": "Terminar el día ya"
+  },
+  "popupDayEnded": {
+    "message": "Día terminado"
+  },
+  "popupSweptUnit_one": {
+    "message": "pestaña cerrada"
+  },
+  "popupSweptUnit_many": {
+    "message": "de pestañas cerradas"
+  },
+  "popupSweptUnit_other": {
+    "message": "pestañas cerradas"
+  },
+  "popupSweptNoteBookmarked": {
+    "message": "Todas se guardaron antes en marcadores. Queda una sola ventana limpia."
+  },
+  "popupNextCutoff": {
+    "message": "Próximo cierre"
+  },
+  "popupBackToDay": {
+    "message": "Volver al día"
+  },
+  "optionsPageTitle": {
+    "message": "Ajustes de zero-tabbox"
+  },
+  "optionsIntro": {
+    "message": "En cada hora de cierre se cierran todas las pestañas. No se guarda nada. Guarda en marcadores lo importante antes del cierre."
+  },
+  "optionsAcceptNote": {
+    "message": "Tus pestañas no se cerrarán hasta que aceptes las condiciones."
+  },
+  "optionsCutoffsTitle": {
+    "message": "Horas de cierre"
+  },
+  "optionsAddCutoff": {
+    "message": "Añadir hora"
+  },
+  "optionsCutoffAriaLabel": {
+    "message": "Hora de cierre $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "optionsRemoveCutoffAriaLabel": {
+    "message": "Quitar la hora de cierre $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsCutoffNotSet": {
+    "message": "sin definir"
+  },
+  "optionsErrorTooFew_one": {
+    "message": "Deja al menos $COUNT$ hora de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFew_many": {
+    "message": "Deja al menos $COUNT$ de horas de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFew_other": {
+    "message": "Deja al menos $COUNT$ horas de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_one": {
+    "message": "Deja al menos $COUNT$ hora de cierre. El horario no puede quedar vacío.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_many": {
+    "message": "Deja al menos $COUNT$ de horas de cierre. El horario no puede quedar vacío.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_other": {
+    "message": "Deja al menos $COUNT$ horas de cierre. El horario no puede quedar vacío.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooMany_one": {
+    "message": "Puedes tener como máximo $COUNT$ hora de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooMany_many": {
+    "message": "Puedes tener como máximo $COUNT$ de horas de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooMany_other": {
+    "message": "Puedes tener como máximo $COUNT$ horas de cierre.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorDuplicate": {
+    "message": "$VALUE$ ya está en la lista.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsErrorDuplicateFallback": {
+    "message": "Esa hora"
+  },
+  "optionsErrorFormat": {
+    "message": "$VALUE$ no es una hora válida. Usa HH:MM.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "25:00"
+      }
+    }
+  },
+  "optionsErrorFormatFallback": {
+    "message": "Ese valor"
+  },
+  "optionsErrorEmptyCutoff": {
+    "message": "Cada cierre necesita una hora."
+  },
+  "optionsErrorNoticeRange": {
+    "message": "El aviso debe estar entre $MIN$ y $MAX$ minutos.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "0"
+      },
+      "max": {
+        "content": "$2",
+        "example": "60"
+      }
+    }
+  },
+  "optionsErrorSaveFailed": {
+    "message": "No se pudieron guardar los ajustes."
+  },
+  "optionsErrorAcceptFailed": {
+    "message": "No se pudo guardar tu aceptación. Vuelve a intentarlo."
+  },
+  "optionsNoticeLabel": {
+    "message": "Cuenta atrás en el icono"
+  },
+  "optionsNoticeSummaryOff": {
+    "message": "sin aviso"
+  },
+  "optionsNoticeSummary": {
+    "message": "$MINUTES$ min antes",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "optionsNoticeOptionOffAriaLabel": {
+    "message": "Sin aviso"
+  },
+  "optionsNoticeOptionAriaLabel_one": {
+    "message": "$COUNT$ minuto antes del cierre",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_many": {
+    "message": "$COUNT$ de minutos antes del cierre",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_other": {
+    "message": "$COUNT$ minutos antes del cierre",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsNotifyLabel": {
+    "message": "Notificación del sistema"
+  },
+  "optionsNotifyHint": {
+    "message": "Una notificación cuando empieza la cuenta atrás. Sin posponer."
+  },
+  "optionsAutoBookmarkLabel": {
+    "message": "Guardar todo en marcadores antes"
+  },
+  "optionsAutoBookmarkHint": {
+    "message": "Guarda cada pestaña abierta en una carpeta de marcadores con fecha y luego cierra todo."
+  },
+  "optionsKeepPinnedLabel": {
+    "message": "Conservar pestañas fijadas"
+  },
+  "optionsKeepPinnedHint": {
+    "message": "Las pestañas fijadas sobreviven a cada cierre."
+  },
+  "optionsStatsTitle": {
+    "message": "Desde la instalación"
+  },
+  "optionsStatTabsClosed": {
+    "message": "pestañas cerradas"
+  },
+  "optionsStatLastSweep": {
+    "message": "último cierre"
+  },
+  "optionsLanguageLabel": {
+    "message": "Idioma"
+  },
+  "optionsLanguageAuto": {
+    "message": "Automático"
+  },
+  "optionsLanguageEnglish": {
+    "message": "English"
+  },
+  "optionsLanguageUkrainian": {
+    "message": "Українська"
+  },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
+  "onboardingHeadline": {
+    "message": "Todas las pestañas se cierran a las $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingWhy": {
+    "message": "Cada pestaña que dejas para después se queda con un trozo de tu atención."
+  },
+  "onboardingLede": {
+    "message": "Los marcadores son la única forma de conservar una página."
+  },
+  "onboardingLedeTerms": {
+    "message": "Lee las condiciones antes de quedarte con la extensión."
+  },
+  "onboardingTerm1": {
+    "message": "Entran todas las pestañas de todas las ventanas normales: sin deshacer, sin posponer, sin excepciones por pestaña."
+  },
+  "onboardingTerm2": {
+    "message": "Cerrar el navegador no te libra. Un cierre perdido se ejecuta en el siguiente inicio."
+  },
+  "onboardingTerm3": {
+    "message": "No se recopila ningún dato: todo se queda en tu dispositivo."
+  },
+  "onboardingAccept": {
+    "message": "Entendido. Empezar a las $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingPickTime": {
+    "message": "Elegir otra hora"
+  },
+  "onboardingDecline": {
+    "message": "No lo quiero: desinstalar la extensión"
+  },
+  "noticeTitle": {
+    "message": "Todas las pestañas se cierran a las $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "noticeMessage_one": {
+    "message": "Queda $COUNT$ minuto. Guarda en marcadores lo que necesites: no se conserva nada.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "noticeMessage_many": {
+    "message": "Quedan $COUNT$ de minutos. Guarda en marcadores lo que necesites: no se conserva nada.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "noticeMessage_other": {
+    "message": "Quedan $COUNT$ minutos. Guarda en marcadores lo que necesites: no se conserva nada.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "extDescription": {
+    "message": "Cierra todas las pestañas a tu hora de cierre diaria. El desorden de ayer deja de costarte atención y RAM."
+  },
+  "commandEndDayNow": {
+    "message": "Terminar el día ya: cerrar todas las pestañas"
+  }
+}
