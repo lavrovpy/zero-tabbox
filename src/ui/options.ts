@@ -153,8 +153,10 @@ function readForm(cutoffs: string[], noticeMinutes: number): Settings | null {
   return {
     cutoffs,
     noticeMinutes,
-    notify: notifyInput.checked,
-    autoBookmark: autoBookmarkInput.checked,
+    // A disabled switch is shown off, but saving an unrelated edit must not
+    // overwrite the stored preference with that display state.
+    notify: notifyInput.disabled ? saved.notify : notifyInput.checked,
+    autoBookmark: autoBookmarkInput.disabled ? saved.autoBookmark : autoBookmarkInput.checked,
     keepPinned: keepPinnedInput.checked,
     locale: selectedLocale(),
   };
