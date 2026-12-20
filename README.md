@@ -204,7 +204,8 @@ real alarm, a cutoff missed across a browser restart, the settle pass, the D15
 stopped and re-woken by its alarms. It is not part of `bun run test` — it takes
 about three minutes, because it waits for real cutoffs. Chrome for Testing is
 found in Playwright's cache or at `CHROME_PATH`
-(`bunx @puppeteer/browsers install chrome@stable` fetches one); Firefox at
+(`export CHROME_PATH="$(bunx @puppeteer/browsers install chrome@stable --path ~/.cache/chrome-for-testing --format '{{path}}')"`
+fetches one and points the tests at it); Firefox at
 `/Applications/Firefox.app` or `FIREFOX_PATH`. `E2E_BROWSERS=chrome` runs one
 browser, `E2E_HEADED=1` shows the windows. What is real in those runs, and
 what is stood in for, is in [`e2e/README.md`](e2e/README.md).

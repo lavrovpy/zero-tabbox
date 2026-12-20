@@ -78,24 +78,32 @@ export class Chrome implements ExtensionBrowser {
     });
 
     const portFile = join(profile, 'DevToolsActivePort');
+    let cdp: CdpConnection | undefined;
     try {
       await waitFor(() => existsSync(portFile) && readFileSync(portFile, 'utf8').includes('\n'), {
         timeoutMs: 20_000,
         what: 'Chrome to open its DevTools port',
       });
+      const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
+      cdp = await CdpConnection.connect(`ws://127.0.0.1:${port}${path}`);
+      const chrome = new Chrome(unpackedExtensionId(extension), profile, ownsProfile, child, cdp);
+      await chrome.attachToWorkers();
+      await waitFor(() => chrome.workerSession !== undefined, {
+        timeoutMs: 15_000,
+        what: 'the extension service worker',
+      });
+      return chrome;
     } catch (error) {
-      child.kill('SIGKILL');
+      // The caller gets no handle to dispose, so this launch cleans up after itself.
+      cdp?.close();
+      if (child.exitCode === null && child.signalCode === null) {
+        const exited = new Promise((resolve) => child.once('exit', resolve));
+        child.kill('SIGKILL');
+        await exited;
+      }
+      if (ownsProfile) removeProfile(profile);
       throw new Error(`${(error as Error).message}\n--- chrome stderr ---\n${stderr}`);
     }
-    const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
-    const cdp = await CdpConnection.connect(`ws://127.0.0.1:${port}${path}`);
-    const chrome = new Chrome(unpackedExtensionId(extension), profile, ownsProfile, child, cdp);
-    await chrome.attachToWorkers();
-    await waitFor(() => chrome.workerSession !== undefined, {
-      timeoutMs: 15_000,
-      what: 'the extension service worker',
-    });
-    return chrome;
   }
 
   /**
@@ -258,9 +266,10 @@ export class Chrome implements ExtensionBrowser {
       if (this.process.exitCode !== null || this.process.signalCode !== null) resolve();
       else this.process.once('exit', () => resolve());
     });
-    await this.cdp.send('Browser.close').catch(() => undefined);
-    this.cdp.close();
+    // Armed first: a Chrome that never answers Browser.close is still killed.
     const timer = setTimeout(() => this.process.kill('SIGKILL'), 10_000);
+    await Promise.race([this.cdp.send('Browser.close').catch(() => undefined), exited]);
+    this.cdp.close();
     await exited;
     clearTimeout(timer);
   }
@@ -328,6 +337,6 @@ export function chromeBinary(): string {
   }
   throw new Error(
     'No Chrome for Testing found. Set CHROME_PATH, or install one with\n' +
-      '  bunx @puppeteer/browsers install chrome@stable',
+      `  export CHROME_PATH="$(bunx @puppeteer/browsers install chrome@stable --path ~/.cache/chrome-for-testing --format '{{path}}')"`,
   );
 }

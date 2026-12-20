@@ -22,7 +22,11 @@ minutes, because the scenarios wait for real cutoffs on the next whole minute.
 
 - **Chrome for Testing**, from `CHROME_PATH`, or else the newest one in
   Playwright's cache. Branded Chrome 137+ ignores `--load-extension`.
-  `bunx @puppeteer/browsers install chrome@stable` fetches one.
+  This fetches one and points the tests at it:
+
+  ```sh
+  export CHROME_PATH="$(bunx @puppeteer/browsers install chrome@stable --path ~/.cache/chrome-for-testing --format '{{path}}')"
+  ```
 - **Firefox** release, from `FIREFOX_PATH` or the usual install path.
 
 No browser library is a dependency: `cdp.ts` speaks the Chrome DevTools

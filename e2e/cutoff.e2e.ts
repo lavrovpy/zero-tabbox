@@ -68,7 +68,14 @@ test(
     expect(JSON.stringify(stored)).not.toContain('127.0.0.1');
 
     expect(await badgeText(browser)).toBe(String(expectedClosed));
-    const armed = await alarms(browser);
+    // Re-armed after the marker is written, so it may not be there yet.
+    const armed = await waitFor(
+      async () => {
+        const now = await alarms(browser);
+        return now.some((a) => a.name === `sweep:${hhmm(cutoff)}`) ? now : null;
+      },
+      { what: "tomorrow's cutoff alarm" },
+    );
     const next = armed.find((a) => a.name === `sweep:${hhmm(cutoff)}`);
     expect(next?.scheduledTime).toBe(new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate() + 1, cutoff.getHours(), cutoff.getMinutes()).getTime());
     // A scheduled cutoff is not a browser start: no settle pass follows it (design.md D8).

@@ -16,7 +16,7 @@ import {
   windows,
   writeSettings,
 } from './extension';
-import { hhmm, nextMinuteAtLeast, servePages, waitFor } from './util';
+import { hhmm, nextMinuteAtLeast, servePages, sleep, waitFor } from './util';
 
 const pages = servePages();
 let browser: ExtensionBrowser;
@@ -41,20 +41,32 @@ test(
     });
 
     // Wake the background at the cutoff anyway, as a leftover alarm would.
+    // A listener beside the extension's own records the delivery: the alarm
+    // leaving the list would not tell a delivery from a clear.
     const name = `sweep:${hhmm(cutoff)}`;
     await browser.worker(
       async (alarm: string, when: number) => {
+        globalThis.chrome.alarms.onAlarm.addListener((fired) => {
+          (globalThis as Record<string, unknown>).__zeroTabboxDelivered = fired.name;
+        });
         await globalThis.chrome.alarms.create(alarm, { when });
       },
       name,
       cutoff.getTime(),
     );
     const before = await windows(browser);
-    await waitFor(async () => !(await alarms(browser)).some((a) => a.name === name), {
-      timeoutMs: cutoff.getTime() - Date.now() + 20_000,
-      intervalMs: 500,
-      what: `the ${name} wake to fire`,
-    });
+    await waitFor(
+      async () =>
+        (await browser.worker(() => (globalThis as Record<string, unknown>).__zeroTabboxDelivered ?? null)) === name,
+      {
+        timeoutMs: cutoff.getTime() - Date.now() + 20_000,
+        intervalMs: 500,
+        what: `the ${name} wake to be delivered`,
+      },
+    );
+    // The extension's handler runs alongside; give it time to do what it
+    // should not.
+    await sleep(3_000);
 
     const stored = await storage(browser);
     expect(Object.keys(stored).sort()).toEqual(['settings']);

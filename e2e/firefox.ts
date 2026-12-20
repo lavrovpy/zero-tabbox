@@ -247,9 +247,10 @@ export class Firefox implements ExtensionBrowser {
       if (this.process.exitCode !== null || this.process.signalCode !== null) resolve();
       else this.process.once('exit', () => resolve());
     });
-    await this.bidi.send('browser.close').catch(() => undefined);
-    this.bidi.close();
+    // Armed first: see Chrome.close.
     const timer = setTimeout(() => this.process.kill('SIGKILL'), 10_000);
+    await Promise.race([this.bidi.send('browser.close').catch(() => undefined), exited]);
+    this.bidi.close();
     await exited;
     clearTimeout(timer);
   }

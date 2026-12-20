@@ -43,7 +43,9 @@ export function storage(browser: ExtensionBrowser): Promise<Record<string, unkno
   return browser.worker(() => globalThis.chrome.storage.local.get(null));
 }
 
-export function alarms(browser: ExtensionBrowser): Promise<{ name: string; scheduledTime: number }[]> {
+export function alarms(
+  browser: ExtensionBrowser,
+): Promise<{ name: string; scheduledTime: number; periodInMinutes?: number }[]> {
   return browser.worker(() => globalThis.chrome.alarms.getAll());
 }
 

@@ -145,17 +145,21 @@ test.skipIf(!relaunchable)(
       });
     }, `settle:${cleanId}`);
 
-    const folded = (await waitFor(
+    // The record and the counter are two writes; wait for both.
+    const settled = await waitFor(
       async () => {
-        const record = (await storage(browser)).lastSweep as { closed: number } | undefined;
-        return record && record.closed > catchUp.closed ? record : null;
+        const now = await storage(browser);
+        const record = now.lastSweep as { closed: number } | undefined;
+        const stats = now.stats as { lifetimeClosed: number } | undefined;
+        return record && record.closed > catchUp.closed && stats && stats.lifetimeClosed > catchUp.closed ? now : null;
       },
       { timeoutMs: 30_000, intervalMs: 500, what: 'the settle pass' },
-    )) as { reason: string; closed: number };
+    );
+    const folded = settled.lastSweep as { reason: string; closed: number };
     // Folded into the catch-up's record, not a second sweep (design.md D8).
     expect(folded.reason).toBe('auto');
     expect(folded.closed).toBe(catchUp.closed + lateTabs);
-    expect((await storage(browser)).stats).toEqual({ lifetimeClosed: catchUp.closed + lateTabs });
+    expect(settled.stats).toEqual({ lifetimeClosed: catchUp.closed + lateTabs });
 
     const after = await waitFor(
       async () => {

@@ -79,10 +79,16 @@ test(
     expect(stored.stats).toBeUndefined();
     expect(tabCount(await windows(browser))).toBe(tabCount(before));
 
-    const armed = await alarms(browser);
+    // The one-shot heartbeat that fired is replaced by the repeating one,
+    // after the marker is written.
+    const armed = await waitFor(
+      async () => {
+        const now = await alarms(browser);
+        return now.some((a) => a.name === 'heartbeat' && a.periodInMinutes === 15) ? now : null;
+      },
+      { what: 'the repeating heartbeat' },
+    );
     expect(armed.some((a) => a.name.startsWith('settle'))).toBe(false);
-    // The one-shot heartbeat that fired was replaced by the repeating one.
-    expect(armed.find((a) => a.name === 'heartbeat')).toMatchObject({ periodInMinutes: 15 });
   },
   60_000,
 );

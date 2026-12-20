@@ -29,18 +29,27 @@ let browser: ExtensionBrowser;
 /** Whole minutes left, as the badge shows them (rounded up). */
 const minutesLeft = (cutoff: Date, at = Date.now()) => Math.ceil((cutoff.getTime() - at) / MINUTE);
 
-/** The badge, checked against the minutes left while it was being read. */
+/**
+ * The badge, checked against the minutes left while it was being read. Polled:
+ * the extension writes the text just after the alarm the callers wait on.
+ */
 async function expectCountdown(cutoff: Date): Promise<void> {
-  const from = minutesLeft(cutoff);
-  const text = await badgeText(browser);
-  const to = minutesLeft(cutoff);
-  expect([String(from), String(to)]).toContain(text);
+  await waitFor(
+    async () => {
+      const from = minutesLeft(cutoff);
+      const text = await badgeText(browser);
+      return [String(from), String(minutesLeft(cutoff))].includes(text);
+    },
+    { what: `the badge to show ${minutesLeft(cutoff)} minutes` },
+  );
 }
 
-const cutoff = nextMinuteAtLeast(150_000);
+let cutoff: Date;
 
 beforeAll(async () => {
   browser = await launch();
+  // Taken after the launch, so a slow start does not eat the countdown.
+  cutoff = nextMinuteAtLeast(150_000);
 }, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await browser?.dispose();
@@ -88,7 +97,12 @@ test(
   'the cutoff alarm starts a stopped worker and the sweep runs',
   async () => {
     const expectedClosed = tabCount(await windows(browser));
-    // Stop it after the last countdown tick, so the cutoff alarm is what wakes it.
+    // Only the cutoff alarm may wake the stopped worker: a countdown or
+    // heartbeat tick in the last seconds would start it first. The sweep's
+    // reconcile re-creates the heartbeat.
+    await browser.worker(() =>
+      Promise.all([globalThis.chrome.alarms.clear('badge'), globalThis.chrome.alarms.clear('heartbeat')]),
+    );
     await sleep(Math.max(0, cutoff.getTime() - Date.now() - 8_000));
     await browser.stopWorker();
     const startsBefore = await browser.workerStarts();
