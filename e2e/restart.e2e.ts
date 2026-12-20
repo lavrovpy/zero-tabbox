@@ -7,7 +7,7 @@
  * One browser profile carries both tests, in order: the second continues from
  * the state the first leaves.
  *
- * ExtensionBrowser treats every launch of an extension loaded with `--load-extension`
+ * Chrome treats every launch of an extension loaded with `--load-extension`
  * (or CDP `Extensions.loadUnpacked`) as a fresh install: `onInstalled` fires
  * with reason `install` and `runtime.onStartup` never does. So the catch-up
  * here runs from the cold-start bootstrap, as it does at a real browser start,
@@ -41,7 +41,7 @@ let current: ExtensionBrowser | undefined;
 let profile: string | undefined;
 
 /** Filled in by the first test, read by the second. */
-const catchUp = { closed: 0 };
+const catchUp = { closed: 0, cleanId: 0 };
 
 const relaunchable = BROWSER === 'chrome';
 
@@ -56,7 +56,8 @@ afterAll(async () => {
   pages.stop();
 }, HOOK_TIMEOUT_MS);
 
-const isPage = (url: string) => url.startsWith('http://127.0.0.1');
+const sessionPages = ['main', 'a1', 'a2', 'b1', 'b2', 'b3'].map((name) => pages.url(name));
+const isSessionTab = (tab: { url: string }) => sessionPages.includes(tab.url);
 
 test.skipIf(!relaunchable)(
   'a cutoff missed while the browser was closed is swept when it starts again',
@@ -66,13 +67,13 @@ test.skipIf(!relaunchable)(
     // Every window gets a page of ours, so after the relaunch the only window
     // without one is the window the catch-up left clean.
     const [first] = await windows(browser);
-    await openTab(browser, first!.id, pages.url('main'));
-    await openWindow(browser, [pages.url('a1'), pages.url('a2')]);
-    await openWindow(browser, [pages.url('b1'), pages.url('b2'), pages.url('b3')]);
+    await openTab(browser, first!.id, sessionPages[0]!);
+    await openWindow(browser, sessionPages.slice(1, 3));
+    await openWindow(browser, sessionPages.slice(3));
 
     const cutoff = nextMinuteAtLeast(25_000);
     await writeSettings(browser, { ...QUIET_SETTINGS, cutoffs: [hhmm(cutoff)] });
-    await waitFor(async () => (await alarms(browser)).some((a) => a.name.startsWith('sweep:')), {
+    await waitFor(async () => (await alarms(browser)).some((a) => a.name === `sweep:${hhmm(cutoff)}`), {
       what: 'the cutoff alarm to be armed',
     });
 
@@ -93,13 +94,28 @@ test.skipIf(!relaunchable)(
     );
     const swept = stored.lastSweep as { reason: string; closed: number };
     expect(swept.reason).toBe('auto');
-    // How many it closed depends on how far session restore had got when the
-    // catch-up enumerated the windows; whatever it missed is the settle
-    // pass's job (next test).
-    expect(swept.closed).toBeGreaterThanOrEqual(1);
-    catchUp.closed = swept.closed;
+    expect(swept.closed).toBeGreaterThan(0);
     expect(Object.keys(stored).sort()).toEqual(ALLOWED_STORAGE_KEYS);
     expect(JSON.stringify(stored)).not.toContain('127.0.0.1');
+    // Chrome can sweep its new tab and onboarding even without restoring a
+    // session. Count the catch-up plus any fixture tabs restored after it,
+    // before introducing the synthetic late window.
+    let last = '';
+    const restored = await waitFor(
+      async () => {
+        const snapshot = await windows(browser);
+        const now = JSON.stringify(snapshot);
+        const stable = now === last;
+        last = now;
+        const late = snapshot.flatMap((w) => w.tabs).filter(isSessionTab);
+        return stable && swept.closed + late.length >= sessionPages.length ? snapshot : null;
+      },
+      { intervalMs: 1_500, what: 'all session tabs to be swept or restored late' },
+    );
+    const clean = restored.filter((w) => !w.tabs.some(isSessionTab));
+    expect(clean.length).toBe(1);
+    catchUp.closed = swept.closed;
+    catchUp.cleanId = clean[0]!.id;
   },
   150_000,
 );
@@ -108,23 +124,8 @@ test.skipIf(!relaunchable)(
   'the settle pass closes late-restored windows and spares the clean one',
   async () => {
     const browser = current!;
+    const { cleanId } = catchUp;
     expect(catchUp.closed).toBeGreaterThan(0);
-
-    // Let session restore finish, so the snapshot below is what the pass sees.
-    let last = '';
-    const restored = await waitFor(
-      async () => {
-        const snapshot = await windows(browser);
-        const now = JSON.stringify(snapshot);
-        const stable = now === last;
-        last = now;
-        return stable ? snapshot : null;
-      },
-      { intervalMs: 1_500, what: 'session restore to finish' },
-    );
-    const clean = restored.filter((w) => !w.tabs.some((t) => isPage(t.url)));
-    expect(clean.length).toBe(1);
-    const cleanId = clean[0]!.id;
 
     // What the user opens in front of them in that first minute.
     const userTab = await openTab(browser, cleanId, pages.url('mine'));

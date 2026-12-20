@@ -16,19 +16,32 @@ import { DEFAULT_SETTINGS, type Settings, type SweepReason } from '../src/types'
 // hoist above this assignment, so `reconcile` is imported dynamically below —
 // after the fake is in place — and the module graph loads the same way it would
 // in a browser.
+let onStartup: (() => void) | undefined;
+const unusedEvent = { addListener: () => undefined };
 (globalThis as Record<string, unknown>).chrome = {
   alarms: {
     create: async () => undefined,
     clear: async () => true,
     getAll: async () => [],
-    onAlarm: { addListener: () => undefined },
+    onAlarm: unusedEvent,
   },
-  runtime: { onStartup: { addListener: () => undefined } },
+  runtime: {
+    onStartup: {
+      addListener(listener: () => void) {
+        onStartup = listener;
+      },
+    },
+    onInstalled: unusedEvent,
+    onMessage: unusedEvent,
+  },
+  storage: { onChanged: unusedEvent },
+  commands: { onCommand: unusedEvent },
 };
 
 const {
   ALARM,
   armSettlePass,
+  defaultDeps,
   handleAlarm,
   handleNoticeAlarm,
   reconcile,
@@ -581,7 +594,7 @@ describe('reconcile — startup settle pass (design.md D8)', () => {
     expect(state.sessionOnly.has('settle:4')).toBe(true);
   });
 
-  it('hands the bootstrap catch-up\'s clean window to the onStartup arming', async () => {
+  it('arms the settle pass for the bootstrap sweep only when onStartup fires', async () => {
     const { state, deps } = harness({
       now: new Date(2026, 7, 19, 9, 0),
       // Quit before the 18:00 cutoff yesterday, so it was never swept.
@@ -590,13 +603,27 @@ describe('reconcile — startup settle pass (design.md D8)', () => {
       cleanWindowId: 4,
     });
 
-    const catchUp = await reconcile('wake', deps);
-    expect(catchUp).toEqual({ cleanWindowId: 4 });
+    // The entry point starts the bootstrap on import. Its listeners return
+    // void, so let the fake API promises drain before inspecting the alarm table.
+    const settleAlarms = () => [...state.alarms.keys()].filter((name) => name.startsWith('settle'));
+    const original = { ...defaultDeps };
+    try {
+      Object.assign(defaultDeps, deps);
+      await import('../src/background');
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(state.sweeps).toEqual(['auto']);
+      expect(settleAlarms()).toEqual([]);
 
-    await armSettlePass(catchUp?.cleanWindowId, deps);
-    expect([...state.alarms.keys()].filter((name) => name.startsWith('settle'))).toEqual([
-      'settle:4',
-    ]);
+      expect(onStartup).toBeDefined();
+      onStartup!();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(state.sweeps).toEqual(['auto']);
+      expect(settleAlarms()).toEqual(['settle:4']);
+      expect(state.alarms.get('settle:4')).toBe(state.now.getTime() + 60_000);
+      expect(state.sessionOnly.has('settle:4')).toBe(true);
+    } finally {
+      Object.assign(defaultDeps, original);
+    }
   });
 
   it('replaces a pending settle alarm rather than arming a second one', async () => {

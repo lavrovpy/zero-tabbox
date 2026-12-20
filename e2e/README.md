@@ -52,8 +52,8 @@ Stood in for, and why:
 
 - **The clock, in `stale.e2e.ts` only.** It loads `dist/e2e-<browser>`, where
   `src/clock.ts` reads an offset from `globalThis.__zeroTabboxClockOffsetMs`.
-  The test moves the schedule 15 minutes ahead, so a tab used just now counts
-  as used more than 10 minutes ago without waiting. Every other file loads the
+  The test moves the schedule ahead by 15 minutes and then by 8 minutes to
+  check both sides of the 10-minute rule. Every other file loads the
   shipping `dist/<browser>`, where that branch is compiled out.
 - **Idle termination.** An attached debugger keeps Chrome's service worker
   alive, so `wake.e2e.ts` stops it itself (CDP `ServiceWorker.stopAllWorkers`;
@@ -66,7 +66,8 @@ Stood in for, and why:
   runs from the cold-start bootstrap, as it does at a real start, but nothing
   arms the settle pass, so the test creates `settle:<window>` itself the way
   `background.ts`'s `onStartup` handler does. The pass itself then runs from
-  the real alarm. What stays untested in a browser is that `onStartup` arms it.
+  the real alarm. `tests/reconcile.test.ts` invokes the registered `onStartup`
+  listener and checks that it arms the 60-second alarm for the clean window.
 - **"Continue where you left off".** That setting is a protected preference
   Chrome resets when a file edit sets it; the relaunch passes
   `--restore-last-session` instead.

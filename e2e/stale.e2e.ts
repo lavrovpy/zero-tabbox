@@ -3,11 +3,9 @@
  * more than an hour past it — the 29 Oct 2026 incident, where a catch-up
  * closed the next morning's work.
  *
- * Runs the e2e build, whose schedule clock the test shifts 15 minutes ahead
- * (src/clock.ts). Tab use is stamped by ExtensionBrowser in real time, so "a tab used
- * an hour past the cutoff and more than 10 minutes ago" becomes "a tab used
- * just now", with no hour to wait. The heartbeat alarm is the trigger: it is
- * the D15 repair path for a cutoff whose own alarm never swept.
+ * The browser stamps tab use in real time. Shifting only the schedule clock
+ * (src/clock.ts) puts that use on either side of the ten-minute boundary.
+ * The heartbeat repairs a cutoff whose own alarm never swept.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
@@ -62,8 +60,6 @@ async function missTheCutoffAndBeat(): Promise<void> {
 test(
   'a tab used an hour past the missed cutoff lets the catch-up go',
   async () => {
-    // Now is 15 minutes later for the schedule, so the tab used just now was
-    // used 80 minutes past the cutoff and more than 10 minutes ago.
     await browser.setClockOffset(15 * MINUTE);
     const before = await windows(browser);
     await missTheCutoffAndBeat();
@@ -96,7 +92,9 @@ test(
 test(
   'the same catch-up still sweeps when the only use is in the last 10 minutes',
   async () => {
-    await browser.setClockOffset(0);
+    // At zero offset the interval [cutoff + 60 min, now − 10 min) is empty,
+    // so the schedule would skip checking lastAccessed altogether.
+    await browser.setClockOffset(8 * MINUTE);
     const before = await windows(browser);
     await missTheCutoffAndBeat();
 
