@@ -10,7 +10,7 @@
  * the D15 repair path for a cutoff whose own alarm never swept.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { launch, type ExtensionBrowser } from './browser';
+import { HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
 import {
   QUIET_SETTINGS,
   acceptOnboarding,
@@ -43,11 +43,11 @@ beforeAll(async () => {
   await waitFor(async () => (await storage(browser)).lastAutoCutoffId === cutoffIdOf(missed), {
     what: 'the settings write to settle the marker',
   });
-});
+}, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await browser?.dispose();
   pages.stop();
-});
+}, HOOK_TIMEOUT_MS);
 
 /** Rewinds the marker so `missed` is owed, uses a tab, and fires the heartbeat. */
 async function missTheCutoffAndBeat(): Promise<void> {

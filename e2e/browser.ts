@@ -10,6 +10,13 @@ export type BrowserKind = 'chrome' | 'firefox';
 
 export const BROWSER: BrowserKind = process.env.E2E_BROWSER === 'firefox' ? 'firefox' : 'chrome';
 
+/**
+ * For every beforeAll and afterAll that starts or quits a browser. bun gives
+ * hooks 5 s, and a cold Firefox start on a shared CI runner takes longer;
+ * launch() has its own, shorter deadlines that say which step stalled.
+ */
+export const HOOK_TIMEOUT_MS = 120_000;
+
 export interface LaunchOptions {
   /**
    * Load dist/e2e-<browser> (the build with the clock seam, src/clock.ts)

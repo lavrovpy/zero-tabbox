@@ -8,7 +8,7 @@
  * suspends.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { launch, type ExtensionBrowser } from './browser';
+import { HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
 import {
   QUIET_SETTINGS,
   acceptOnboarding,
@@ -41,11 +41,11 @@ const cutoff = nextMinuteAtLeast(150_000);
 
 beforeAll(async () => {
   browser = await launch();
-});
+}, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await browser?.dispose();
   pages.stop();
-});
+}, HOOK_TIMEOUT_MS);
 
 test(
   'the badge counts down the minutes inside the notice window',

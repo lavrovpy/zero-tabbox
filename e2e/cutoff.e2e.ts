@@ -2,7 +2,7 @@
  * Scenario 1: a normal cutoff, fired by the real alarm in a running browser.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { launch, type ExtensionBrowser } from './browser';
+import { HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
 import {
   ALLOWED_STORAGE_KEYS,
   QUIET_SETTINGS,
@@ -22,11 +22,11 @@ let browser: ExtensionBrowser;
 
 beforeAll(async () => {
   browser = await launch();
-});
+}, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await browser?.dispose();
   pages.stop();
-});
+}, HOOK_TIMEOUT_MS);
 
 test(
   'at the cutoff every tab closes, one clean window remains, and only counters are stored',

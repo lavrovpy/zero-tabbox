@@ -20,7 +20,7 @@
  * extension left to catch up.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { BROWSER, launch, type ExtensionBrowser } from './browser';
+import { BROWSER, HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
 import { removeProfile } from './util';
 import {
   ALLOWED_STORAGE_KEYS,
@@ -49,12 +49,12 @@ beforeAll(async () => {
   if (!relaunchable) return;
   current = await launch();
   profile = current.profile;
-});
+}, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await current?.close();
   if (profile) removeProfile(profile);
   pages.stop();
-});
+}, HOOK_TIMEOUT_MS);
 
 const isPage = (url: string) => url.startsWith('http://127.0.0.1');
 

@@ -4,7 +4,7 @@
  * but "End day now" still works, because the click is its own consent.
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { launch, type ExtensionBrowser } from './browser';
+import { HOOK_TIMEOUT_MS, launch, type ExtensionBrowser } from './browser';
 import {
   ALLOWED_STORAGE_KEYS,
   QUIET_SETTINGS,
@@ -23,11 +23,11 @@ let browser: ExtensionBrowser;
 
 beforeAll(async () => {
   browser = await launch();
-});
+}, HOOK_TIMEOUT_MS);
 afterAll(async () => {
   await browser?.dispose();
   pages.stop();
-});
+}, HOOK_TIMEOUT_MS);
 
 test(
   'before acceptance a cutoff passes without a sweep',
