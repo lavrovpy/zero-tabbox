@@ -388,6 +388,21 @@
   "optionsLanguageUkrainian": {
     "message": "Українська"
   },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
   "onboardingHeadline": {
     "message": "Кожна вкладка закриється о $TIME$.",
     "placeholders": {

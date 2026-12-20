@@ -73,7 +73,8 @@ const PALETTE = {
 
 /**
  * On-image copy per listing language. Keys mirror FRAMES names; every locale
- * must caption every frame. The Ukrainian lines reuse the shipped UI's own
+ * must caption every frame. None of the non-English sets has been read by a
+ * native speaker yet. The Ukrainian lines reuse the shipped UI's own
  * vocabulary (`закриття`, `закладки`, `День завершено` — _locales/uk) and the
  * manifest summary's voice ("коли ви скажете") rather than translating the
  * English captions word for word.
@@ -124,6 +125,122 @@ const CAPTIONS = {
     '05-theme': {
       headline: 'Підлаштовується під<br>тему системи.',
       sub: 'Світла й темна — той самий інтерфейс. Окремого налаштування теми немає — і це навмисно.',
+    },
+  },
+  de: {
+    '01-popup-live': {
+      headline: 'Jeder Tab schließt<br>zu Ihrer Schließzeit.',
+      sub: 'Ein offener Tab ist eine offene Entscheidung – etwas, das Sie lesen wollten und nicht gelesen haben. Das Popup zeigt, was auf dem Spiel steht und wie viel Zeit bleibt.',
+    },
+    '02-onboarding': {
+      headline: 'Nichts schließt, bevor<br>Sie zustimmen.',
+      sub: 'Bis dahin tut die Erweiterung gar nichts.',
+    },
+    '03-options': {
+      headline: 'Flexibel einstellbar.',
+      sub: 'Eine Frist lässt den Kopf loslassen – und sie wirkt, weil sie nicht verhandelbar ist. Hier wählen Sie, wann, nie ob.',
+    },
+    '04-popup-swept': {
+      headline: 'Tag beendet.',
+      sub: 'Was zählte, ist in Ihren Lesezeichen. Den Rest hätten Sie ohnehin nie gelesen.',
+    },
+    '05-theme': {
+      headline: 'Folgt dem<br>Systemdesign.',
+      sub: 'Hell und dunkel sind dieselbe Oberfläche. Eine Design-Einstellung gibt es bewusst nicht.',
+    },
+  },
+  es: {
+    '01-popup-live': {
+      headline: 'Todas las pestañas se cierran<br>a tu hora.',
+      sub: 'Una pestaña abierta es una decisión pendiente: algo que ibas a leer y no leíste. La ventana muestra qué está en juego y cuánto tiempo te queda.',
+    },
+    '02-onboarding': {
+      headline: 'Nada se cierra hasta<br>que aceptas.',
+      sub: 'Hasta entonces, la extensión no hace nada.',
+      // Taller card than en, like uk's: at 525px it climbs into the caption.
+      width: 460,
+    },
+    '03-options': {
+      headline: 'Configuración flexible.',
+      sub: 'Un plazo es lo que deja descansar a la mente, y funciona porque no se negocia. Aquí eliges cuándo, nunca si ocurre.',
+    },
+    '04-popup-swept': {
+      headline: 'Día terminado.',
+      sub: 'Lo importante está en tus marcadores. El resto nunca lo ibas a leer.',
+    },
+    '05-theme': {
+      headline: 'Sigue el tema<br>del sistema.',
+      sub: 'Claro y oscuro son la misma interfaz. No hay ningún ajuste de tema, y es a propósito.',
+    },
+  },
+  fr: {
+    '01-popup-live': {
+      headline: 'Tous les onglets se ferment<br>à votre heure.',
+      sub: "Un onglet ouvert est une décision en suspens : quelque chose que vous vouliez lire, et que vous n'avez pas lu. La fenêtre montre ce qui est en jeu et le temps qu'il vous reste.",
+    },
+    '02-onboarding': {
+      headline: 'Rien ne se ferme avant<br>votre accord.',
+      sub: "D'ici là, l'extension ne fait strictement rien.",
+      // Taller card than en, like uk's: at 525px it climbs into the caption.
+      width: 460,
+    },
+    '03-options': {
+      headline: 'Réglages souples.',
+      sub: "Une échéance permet à l'esprit de lâcher prise — et elle marche parce qu'elle ne se négocie pas. Ces réglages choisissent quand, jamais si.",
+    },
+    '04-popup-swept': {
+      headline: 'Journée terminée.',
+      sub: "Ce qui comptait est dans vos favoris. Le reste, vous ne l'auriez jamais lu.",
+    },
+    '05-theme': {
+      headline: 'Suit le thème<br>du système.',
+      sub: "Clair et sombre, c'est la même interface. Aucun réglage de thème, et c'est voulu.",
+    },
+  },
+  pl: {
+    '01-popup-live': {
+      headline: 'Każda karta zamyka się<br>o twojej godzinie.',
+      sub: 'Otwarta karta to niepodjęta decyzja — coś do przeczytania, co wciąż czeka. Okienko pokazuje, co przepadnie i ile zostało czasu.',
+    },
+    '02-onboarding': {
+      headline: 'Nic się nie zamknie<br>bez twojej zgody.',
+      sub: 'Do tego czasu rozszerzenie nic nie robi.',
+      // Taller card than en, like uk's: at 525px it climbs into the caption.
+      width: 460,
+    },
+    '03-options': {
+      headline: 'Elastyczne ustawienia.',
+      sub: 'Termin pozwala głowie odpuścić — i działa, bo nie podlega negocjacji. Tu wybierasz, kiedy — nie czy.',
+    },
+    '04-popup-swept': {
+      headline: 'Dzień zakończony.',
+      sub: 'To, co ważne, jest w zakładkach. Reszty i tak nikt by nie przeczytał.',
+    },
+    '05-theme': {
+      headline: 'Dopasowuje się<br>do motywu systemu.',
+      sub: 'Jasny i ciemny to ten sam interfejs. Ustawienia motywu celowo nie ma.',
+    },
+  },
+  pt_BR: {
+    '01-popup-live': {
+      headline: 'Todas as guias fecham<br>no seu horário.',
+      sub: 'Uma guia aberta é uma decisão pendente: algo que você ia ler e não leu. O pop-up mostra o que está em jogo e quanto tempo falta.',
+    },
+    '02-onboarding': {
+      headline: 'Nada fecha antes<br>do seu aceite.',
+      sub: 'Até lá, a extensão não faz nada.',
+    },
+    '03-options': {
+      headline: 'Configuração flexível.',
+      sub: 'Um prazo é o que deixa a cabeça descansar — e funciona porque não se negocia. Aqui você escolhe quando, nunca se.',
+    },
+    '04-popup-swept': {
+      headline: 'Dia encerrado.',
+      sub: 'O que importava está nos seus favoritos. O resto você nunca ia ler.',
+    },
+    '05-theme': {
+      headline: 'Segue o tema<br>do sistema.',
+      sub: 'Claro e escuro são a mesma interface. De propósito, não há ajuste de tema.',
     },
   },
 };

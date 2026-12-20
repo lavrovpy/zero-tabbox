@@ -1,0 +1,490 @@
+{
+  "popupChecking": {
+    "message": "Vérification de l'horaire…"
+  },
+  "popupSettings": {
+    "message": "Paramètres"
+  },
+  "popupTabsAtRisk_one": {
+    "message": "$COUNT$ onglet se ferme à",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupTabsAtRisk_many": {
+    "message": "$COUNT$ d'onglets se ferment à",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupTabsAtRisk_other": {
+    "message": "$COUNT$ onglets se ferment à",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupTabsCloseAt": {
+    "message": "Les onglets se ferment à"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Horaire indisponible"
+  },
+  "popupNoCutoff": {
+    "message": "Aucune heure de fermeture définie"
+  },
+  "popupEtaLessThanMinute": {
+    "message": "dans moins d'une minute"
+  },
+  "popupEtaMinutes": {
+    "message": "dans $MINUTES$ min",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "popupEtaHours": {
+    "message": "dans $HOURS$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEtaHoursMinutes": {
+    "message": "dans $HOURS$ h $MINUTES$ min",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "3"
+      },
+      "minutes": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "popupCountdownLeft": {
+    "message": "encore $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "04:37"
+      }
+    }
+  },
+  "popupBookmarkAllTabs": {
+    "message": "Ajouter tous les onglets aux favoris"
+  },
+  "popupBookmarkAll_one": {
+    "message": "Ajouter $COUNT$ onglet aux favoris",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popupBookmarkAll_many": {
+    "message": "Ajouter les $COUNT$ d'onglets aux favoris",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "popupBookmarkAll_other": {
+    "message": "Ajouter les $COUNT$ onglets aux favoris",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupSavedTo": {
+    "message": "Enregistré dans"
+  },
+  "popupEndDayNow": {
+    "message": "Finir la journée maintenant"
+  },
+  "popupDayEnded": {
+    "message": "Journée terminée"
+  },
+  "popupSweptUnit_one": {
+    "message": "onglet fermé"
+  },
+  "popupSweptUnit_many": {
+    "message": "d'onglets fermés"
+  },
+  "popupSweptUnit_other": {
+    "message": "onglets fermés"
+  },
+  "popupSweptNoteBookmarked": {
+    "message": "Tous ont d'abord été ajoutés aux favoris. Il reste une seule fenêtre vide."
+  },
+  "popupNextCutoff": {
+    "message": "Prochaine fermeture"
+  },
+  "popupBackToDay": {
+    "message": "Retour à la journée"
+  },
+  "optionsPageTitle": {
+    "message": "Paramètres de zero-tabbox"
+  },
+  "optionsIntro": {
+    "message": "À chaque heure de fermeture, tous les onglets se ferment. Rien n'est conservé. Ajoutez l'important aux favoris avant."
+  },
+  "optionsAcceptNote": {
+    "message": "Vos onglets ne se fermeront pas tant que vous n'aurez pas accepté les conditions."
+  },
+  "optionsCutoffsTitle": {
+    "message": "Heures de fermeture"
+  },
+  "optionsAddCutoff": {
+    "message": "Ajouter une heure"
+  },
+  "optionsCutoffAriaLabel": {
+    "message": "Heure de fermeture $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "optionsRemoveCutoffAriaLabel": {
+    "message": "Supprimer l'heure de fermeture $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsCutoffNotSet": {
+    "message": "non définie"
+  },
+  "optionsErrorTooFew_one": {
+    "message": "Gardez au moins $COUNT$ heure de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFew_many": {
+    "message": "Gardez au moins $COUNT$ d'heures de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFew_other": {
+    "message": "Gardez au moins $COUNT$ heures de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_one": {
+    "message": "Gardez au moins $COUNT$ heure de fermeture. L'horaire ne peut pas être vide.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_many": {
+    "message": "Gardez au moins $COUNT$ d'heures de fermeture. L'horaire ne peut pas être vide.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooFewRemove_other": {
+    "message": "Gardez au moins $COUNT$ heures de fermeture. L'horaire ne peut pas être vide.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorTooMany_one": {
+    "message": "Vous pouvez avoir au plus $COUNT$ heure de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsErrorTooMany_many": {
+    "message": "Vous pouvez avoir au plus $COUNT$ d'heures de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsErrorTooMany_other": {
+    "message": "Vous pouvez avoir au plus $COUNT$ heures de fermeture.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsErrorDuplicate": {
+    "message": "$VALUE$ est déjà dans la liste.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "optionsErrorDuplicateFallback": {
+    "message": "Cette heure"
+  },
+  "optionsErrorFormat": {
+    "message": "$VALUE$ n'est pas une heure valide. Utilisez HH:MM.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "25:00"
+      }
+    }
+  },
+  "optionsErrorFormatFallback": {
+    "message": "Cette valeur"
+  },
+  "optionsErrorEmptyCutoff": {
+    "message": "Chaque fermeture doit avoir une heure."
+  },
+  "optionsErrorNoticeRange": {
+    "message": "Le préavis doit être compris entre $MIN$ et $MAX$ minutes.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "0"
+      },
+      "max": {
+        "content": "$2",
+        "example": "60"
+      }
+    }
+  },
+  "optionsErrorSaveFailed": {
+    "message": "Impossible d'enregistrer vos paramètres."
+  },
+  "optionsErrorAcceptFailed": {
+    "message": "Impossible d'enregistrer votre accord. Réessayez."
+  },
+  "optionsNoticeLabel": {
+    "message": "Compte à rebours sur l'icône"
+  },
+  "optionsNoticeSummaryOff": {
+    "message": "aucun avertissement"
+  },
+  "optionsNoticeSummary": {
+    "message": "$MINUTES$ min avant",
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "optionsNoticeOptionOffAriaLabel": {
+    "message": "Aucun avertissement"
+  },
+  "optionsNoticeOptionAriaLabel_one": {
+    "message": "$COUNT$ minute avant la fermeture",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_many": {
+    "message": "$COUNT$ de minutes avant la fermeture",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "optionsNoticeOptionAriaLabel_other": {
+    "message": "$COUNT$ minutes avant la fermeture",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "optionsNotifyLabel": {
+    "message": "Notification système"
+  },
+  "optionsNotifyHint": {
+    "message": "Une seule notification au début du compte à rebours. Pas de report."
+  },
+  "optionsAutoBookmarkLabel": {
+    "message": "Tout ajouter aux favoris d'abord"
+  },
+  "optionsAutoBookmarkHint": {
+    "message": "Enregistre chaque onglet ouvert dans un dossier de favoris daté, puis ferme tout."
+  },
+  "optionsKeepPinnedLabel": {
+    "message": "Garder les onglets épinglés"
+  },
+  "optionsKeepPinnedHint": {
+    "message": "Les onglets épinglés survivent à chaque fermeture."
+  },
+  "optionsStatsTitle": {
+    "message": "Depuis l'installation"
+  },
+  "optionsStatTabsClosed": {
+    "message": "onglets fermés"
+  },
+  "optionsStatLastSweep": {
+    "message": "dernière fermeture"
+  },
+  "optionsLanguageLabel": {
+    "message": "Langue"
+  },
+  "optionsLanguageAuto": {
+    "message": "Automatique"
+  },
+  "optionsLanguageEnglish": {
+    "message": "English"
+  },
+  "optionsLanguageUkrainian": {
+    "message": "Українська"
+  },
+  "optionsLanguageGerman": {
+    "message": "Deutsch"
+  },
+  "optionsLanguageSpanish": {
+    "message": "Español"
+  },
+  "optionsLanguageFrench": {
+    "message": "Français"
+  },
+  "optionsLanguagePolish": {
+    "message": "Polski"
+  },
+  "optionsLanguagePortuguese": {
+    "message": "Português (Brasil)"
+  },
+  "onboardingHeadline": {
+    "message": "Tous les onglets se ferment à $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingWhy": {
+    "message": "Chaque onglet gardé pour plus tard retient une part de votre attention."
+  },
+  "onboardingLede": {
+    "message": "Les favoris sont le seul moyen de garder une page."
+  },
+  "onboardingLedeTerms": {
+    "message": "Lisez les conditions avant de garder l'extension."
+  },
+  "onboardingTerm1": {
+    "message": "Tous les onglets de toutes les fenêtres normales sont concernés — pas d'annulation, pas de report, pas d'exception par onglet."
+  },
+  "onboardingTerm2": {
+    "message": "Quitter le navigateur n'y change rien. Une fermeture manquée s'exécute au prochain démarrage."
+  },
+  "onboardingTerm3": {
+    "message": "Aucune donnée n'est collectée — tout reste sur votre appareil."
+  },
+  "onboardingAccept": {
+    "message": "J'ai compris. Commencer à $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "onboardingPickTime": {
+    "message": "Changer l'heure"
+  },
+  "onboardingDecline": {
+    "message": "Je n'en veux pas — désinstaller l'extension"
+  },
+  "noticeTitle": {
+    "message": "Tous les onglets se ferment à $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "18:00"
+      }
+    }
+  },
+  "noticeMessage_one": {
+    "message": "Plus que $COUNT$ minute. Ajoutez aux favoris ce dont vous avez besoin — rien n'est conservé.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "noticeMessage_many": {
+    "message": "Plus que $COUNT$ de minutes. Ajoutez aux favoris ce dont vous avez besoin — rien n'est conservé.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1000000"
+      }
+    }
+  },
+  "noticeMessage_other": {
+    "message": "Plus que $COUNT$ minutes. Ajoutez aux favoris ce dont vous avez besoin — rien n'est conservé.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "extDescription": {
+    "message": "Ferme tous les onglets à l'heure que vous fixez. Le fouillis de la veille ne pèse plus sur votre attention ni sur votre RAM."
+  },
+  "commandEndDayNow": {
+    "message": "Finir la journée maintenant : fermer tous les onglets"
+  }
+}

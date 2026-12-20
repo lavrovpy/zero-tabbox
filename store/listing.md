@@ -27,7 +27,7 @@ Nothing is scheduled until you have read and accepted the terms on the page show
 Privacy: the extension makes no network request of any kind. It has no host permissions and no content scripts. Tab titles and URLs are read only to count tabs, close them and write the bookmarks you ask for; they are never stored by the extension or sent anywhere. Full policy: https://github.com/lavrovpy/zero-tabbox/blob/main/PRIVACY.md
 
 Keyboard: Alt+Shift+E ends the day now.
-Interface in English and Ukrainian, following your browser.
+Interface in English, German, Spanish, French, Polish, Brazilian Portuguese and Ukrainian, following your browser.
 Works in incognito if you allow it, under the same rules — incognito tabs are never bookmarked.
 
 Open source, MIT: https://github.com/lavrovpy/zero-tabbox
@@ -44,6 +44,7 @@ Open source, MIT: https://github.com/lavrovpy/zero-tabbox
 | Store icon 128×128 | `icons/icon128.png` |
 | Screenshots 1280×800 (5) | `store/screenshots/01…05` in order |
 | Screenshots, Ukrainian tab (5) | `store/screenshots-uk/01…05` in order |
+| Screenshots, German, Spanish, French, Polish, Portuguese (Brazil) tabs (5 each) | `store/screenshots-{de,es,fr,pl,pt_BR}/01…05` in order |
 | Small promo tile 440×280 | `store/promo/small-tile-440x280.png` — not localizable, English only |
 | Marquee 1400×560 | not provided (optional) |
 | YouTube video | none |

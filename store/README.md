@@ -13,7 +13,8 @@ Playwright is deliberately **not** a devDependency. It is heavy, it is needed
 once per listing refresh, and `package.json` staying at five devDependencies is
 worth something during AMO source review. `store/.raw/` and `store/.profile/`
 are intermediates and are gitignored; only the listing sets —
-`store/screenshots/` and `store/screenshots-uk/` — are committed.
+`store/screenshots/` and one `store/screenshots-<locale>/` per shipped catalog —
+are committed.
 
 `CHROMIUM_PATH` — see the header of `store/capture.mjs`.
 
@@ -40,7 +41,9 @@ chrome is imitated.
 
 The captures pin `settings.locale` so a rerun is deterministic whatever
 language the capturing machine is in; `SHOT_LOCALE` (default `en`) chooses it.
-The Ukrainian set is regenerated with:
+A localized set is regenerated with (Ukrainian shown; `SHOT_LOCALE` is the
+`_locales` folder name, and the de, es, fr, pl and pt_BR sets were captured
+with `SHOT_LANG` set to `de-DE`, `es-ES`, `fr-FR`, `pl-PL` and `pt-BR`):
 
 ```bash
 SHOT_LOCALE=uk bun store/capture.mjs
@@ -105,6 +108,18 @@ the listing's Ukrainian language tab on Chrome. Its AMO captions:
 | 3 | Час закриття не обговорюється — саме тому він працює. |
 | 4 | День закінчується на нулі. Важливе — у закладках. |
 | 5 | Підлаштовується під тему системи. |
+
+The German, Spanish, French, Polish and Brazilian Portuguese sets
+(`store/screenshots-{de,es,fr,pl,pt_BR}/`) go under their language tabs the
+same way. No native speaker has read their captions yet. AMO captions:
+
+| # | de | es | fr | pl | pt_BR |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ein offener Tab ist eine offene Entscheidung. Das steht auf dem Spiel, und so viel Zeit bleibt. | Una pestaña abierta es una decisión pendiente. Esto es lo que está en juego y el tiempo que te queda. | Un onglet ouvert est une décision en suspens. Voici ce qui est en jeu, et le temps qu'il vous reste. | Otwarta karta to niepodjęta decyzja. Oto co przepadnie i ile zostało czasu. | Uma guia aberta é uma decisão pendente. Isto é o que está em jogo, e quanto tempo falta. |
+| 2 | Nichts wird geplant, bevor Sie diese Bedingungen akzeptieren. | No se programa nada hasta que aceptas estas condiciones. | Rien n'est programmé avant que vous acceptiez ces conditions. | Nic nie zostanie zaplanowane, dopóki nie zaakceptujesz tych warunków. | Nada é agendado até você aceitar estes termos. |
+| 3 | Eine Frist lässt den Kopf loslassen – sie wirkt, weil sie nicht verhandelbar ist. | Un plazo deja descansar a la mente, y funciona porque no se negocia. | Une échéance permet à l'esprit de lâcher prise — elle marche parce qu'elle ne se négocie pas. | Termin pozwala głowie odpuścić — działa, bo nie podlega negocjacji. | Um prazo deixa a cabeça descansar — e funciona porque não se negocia. |
+| 4 | Der Tag endet bei null. Was zählte, ist in Ihren Lesezeichen. | El día termina en cero. Lo importante está en tus marcadores. | La journée finit à zéro. Ce qui comptait est dans vos favoris. | Dzień kończy się na zerze. To, co ważne, jest w zakładkach. | O dia termina no zero. O que importava está nos seus favoritos. |
+| 5 | Folgt dem Systemdesign. | Sigue el tema del sistema. | Suit le thème du système. | Dopasowuje się do motywu systemu. | Segue o tema do sistema. |
 
 **Not covered:** the pre-cutoff badge countdown and the system notification.
 Both are browser and OS chrome, which a page screenshot cannot capture — a
