@@ -16,7 +16,7 @@ const { calls, mockApi, fail } = (() => {
     notifications: [] as { id: string; options: Record<string, unknown> }[],
   };
   /** Flipped by a test to make every extension call reject. */
-  const fail = { now: false };
+  const fail = { now: false, noNotificationsApi: false };
 
   const mockApi = {
     action: {
@@ -44,6 +44,11 @@ const { calls, mockApi, fail } = (() => {
 mock.module('../src/platform', () => ({
   api: mockApi as unknown as typeof chrome,
   isFirefox: () => false,
+  capabilities: () => ({
+    bookmarks: true,
+    notifications: !fail.noNotificationsApi,
+    uninstallSelf: true,
+  }),
   createAlarm: () => Promise.resolve(),
   createRepeatingAlarm: () => Promise.resolve(),
   forgetClosed: () => Promise.resolve(),
@@ -57,6 +62,7 @@ beforeEach(() => {
   calls.badge.length = 0;
   calls.notifications.length = 0;
   fail.now = false;
+  fail.noNotificationsApi = false;
   spyOn(console, 'warn').mockImplementation(() => undefined);
 });
 
@@ -145,5 +151,11 @@ describe('showNoticeNotification', () => {
   it('never rejects when the browser refuses the notification', async () => {
     fail.now = true;
     await expect(showNoticeNotification('18:00', 10)).resolves.toBeUndefined();
+  });
+
+  it('does nothing on a browser without a notifications API (Safari, design.md D16)', async () => {
+    fail.noNotificationsApi = true;
+    await expect(showNoticeNotification('18:00', 10)).resolves.toBeUndefined();
+    expect(calls.notifications).toHaveLength(0);
   });
 });

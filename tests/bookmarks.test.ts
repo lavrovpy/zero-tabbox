@@ -53,6 +53,8 @@ const { state, mockApi } = (() => {
     lifetimeClosed: 0,
     settings: {} as Settings,
     warnings: [] as string[],
+    /** Cleared by a test to model Safari, which has no bookmarks API. */
+    bookmarksApi: true,
   };
 
   const mockApi = {
@@ -99,6 +101,11 @@ const { state, mockApi } = (() => {
 mock.module('../src/platform', () => ({
   api: mockApi as unknown as typeof chrome,
   isFirefox: () => false,
+  capabilities: () => ({
+    bookmarks: state.bookmarksApi,
+    notifications: true,
+    uninstallSelf: true,
+  }),
   forgetClosed: () => Promise.resolve(),
 }));
 
@@ -187,6 +194,7 @@ beforeEach(() => {
   state.lifetimeClosed = 0;
   state.settings = { ...DEFAULTS, cutoffs: [...DEFAULTS.cutoffs] };
   state.warnings.length = 0;
+  state.bookmarksApi = true;
   spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
     state.warnings.push(args.map((arg) => String(arg)).join(' '));
   });
@@ -572,5 +580,44 @@ describe('sweep — no silent bookmarking (tab-sweep.spec)', () => {
 
     expect(allBookmarkedUrls()).toEqual(['https://a.example']);
     expect(state.lastSweep?.bookmarked).toBe(true);
+  });
+});
+
+// --- A browser without a bookmarks API (Safari, design.md D16) ----------------
+
+describe('without a bookmarks API', () => {
+  /** Safari blanks `url` and `title` for tabs the extension has no host access to. */
+  function redactedProfile(): void {
+    state.windows = [
+      fakeWindow(1, [
+        { id: 11, pinned: false, url: '', title: '' },
+        { id: 12, pinned: false, url: undefined, title: undefined },
+      ]),
+    ];
+  }
+
+  it('still counts tabs whose URL the browser hides, because the sweep closes them', async () => {
+    state.bookmarksApi = false;
+    redactedProfile();
+
+    expect(await atRiskTabs(false)).toHaveLength(2);
+  });
+
+  it('keeps leaving URL-less tabs out of the count where bookmarking exists', async () => {
+    redactedProfile();
+
+    expect(await atRiskTabs(false)).toHaveLength(0);
+  });
+
+  it('sweeps without trying to bookmark, even with autoBookmark stored as on', async () => {
+    state.bookmarksApi = false;
+    state.settings = { ...state.settings, autoBookmark: true };
+    state.windows = [fakeWindow(1, [fakeTab(11, 'https://a.example')])];
+
+    const result = await sweep('manual');
+
+    expect(result.closed).toBe(1);
+    expect(state.createCalls).toHaveLength(0);
+    expect(state.lastSweep?.bookmarked).not.toBe(true);
   });
 });

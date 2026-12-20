@@ -2,8 +2,8 @@
 
 **Every tab closes at your cutoff. Nothing is saved.**
 
-A Chrome and Firefox extension that closes all your tabs at configured times of
-day. There is no archive, no undo, no restore, no whitelist, and no snooze. The
+A Chrome and Firefox extension (Safari: local build only) that closes all your
+tabs at configured times of day. There is no archive, no undo, no restore, no whitelist, and no snooze. The
 loss is the feature — a tab you did not bookmark was not worth keeping, and
 knowing that in advance is what changes how you use tabs.
 
@@ -11,7 +11,8 @@ knowing that in advance is what changes how you use tabs.
 
 Install from the
 [Chrome Web Store](https://chromewebstore.google.com/detail/zero-tabbox/aopeaifkddpieehhjfhipgiegpbjminc).
-Firefox is not listed yet.
+Firefox is not listed yet. Safari: local build only, without bookmarking or
+the system notification ([below](#safari-local-build-only)).
 
 ---
 
@@ -94,7 +95,8 @@ want it yourself.
   browser session. Restarting the browser after a sweep closes this window.
   **On Firefox this backdoor is closed**: the extension calls
   `sessions.forgetClosedTab` / `forgetClosedWindow` after every sweep, so swept
-  tabs are absent from the recently-closed menu.
+  tabs are absent from the recently-closed menu. Safari has no `sessions` API
+  at all, so History › Reopen Last Closed Tab stays open there, as on Chrome.
 - **Browser history.** The extension never touches history — it holds no
   `history` permission and never will, since clearing your history is a much
   larger promise than closing your tabs. Anything you visited is still findable
@@ -129,7 +131,7 @@ Firefox is not listed yet. The flows below install a local build.
 
 ```bash
 bun install
-bun run build      # writes dist/chrome and dist/firefox
+bun run build      # writes dist/chrome, dist/firefox and dist/safari
 bun run package    # writes artifacts/zero-tabbox-<browser>-<version>.zip
 ```
 
@@ -153,6 +155,31 @@ actually living with it — for that you need a signed build.
 For a signed, permanent Firefox install, see
 [`publishing.md`](publishing.md).
 
+### Safari (local build only)
+
+Safari loads extensions only from inside a macOS app, so this needs a Mac with
+Xcode:
+
+```bash
+bun scripts/safari-app.mjs --open   # builds the app and registers the extension
+```
+
+Safari then ignores the extension until **Allow unsigned extensions** is on, a
+switch that only you can flip and that resets every time Safari quits. The
+exact steps are in [`publishing.md`](publishing.md#safari).
+
+What is different on Safari:
+
+- **No bookmarking.** Safari gives extensions no bookmarks API, so "Bookmark
+  all" and "Bookmark everything first" are shown disabled, with the reason. To
+  keep a page, bookmark it yourself (⌘D) before the cutoff.
+- **No system notification.** The setting is shown disabled; the toolbar badge
+  still counts down.
+- **Every missed cutoff sweeps at the next start.** Safari does not report when
+  a tab was last used, so the "you have been working for an hour since, let it
+  go" exception cannot apply.
+- **Reopen Last Closed Tab** brings swept tabs back, as on Chrome.
+
 ## Data collection
 
 None. The Firefox manifest declares
@@ -169,7 +196,9 @@ package). Its five permissions are `tabs` (enumerate and close them), `alarms`
 escape hatch — bookmarks are written only when you click "Bookmark all" or
 enable "bookmark everything first", and they belong to your browser, not the
 extension). Firefox adds `sessions`, which is what closes the
-reopen-closed-tab backdoor.
+reopen-closed-tab backdoor. Safari implements neither `bookmarks` nor
+`notifications`, so its manifest asks for only `tabs`, `alarms` and
+`storage`.
 
 Everything it stores lives in `storage.local` under exactly six keys:
 `settings`, `lastAutoCutoffId`, `lastSweep`, `stats`, `accepted`, `version`.

@@ -8,6 +8,9 @@
  *    older Chrome reject the unknown property, so it must be feature-detected
  *    rather than passed unconditionally.
  *
+ * Safari lacks whole APIs rather than single parameters; {@link capabilities}
+ * reports which ones exist so the UI can show what is unavailable.
+ *
  * Everything else in the codebase talks to {@link api} and stays portable.
  */
 
@@ -115,6 +118,39 @@ export async function createRepeatingAlarm(
   periodInMinutes: number,
 ): Promise<void> {
   await api.alarms.create(name, { periodInMinutes, delayInMinutes: periodInMinutes });
+}
+
+/**
+ * Which optional extension APIs this browser actually provides.
+ *
+ * Chrome and Firefox provide all three; Safari provides none of them
+ * (design.md D16). Detected by presence rather than by sniffing for Safari, so
+ * a Safari release that adds one of them starts using it without a code change.
+ */
+export interface Capabilities {
+  /** `bookmarks.*` — "Bookmark all" and "Bookmark everything first" need it. */
+  bookmarks: boolean;
+  /** `notifications.create` — the pre-cutoff system notification. */
+  notifications: boolean;
+  /** `management.uninstallSelf` — the onboarding page's decline button. */
+  uninstallSelf: boolean;
+}
+
+/**
+ * Probes the optional APIs on {@link api}. Cheap and side-effect free, so call
+ * sites read it fresh instead of caching it.
+ *
+ * Every UI that depends on a missing capability must say so on screen. The
+ * contract promises that bookmarking is the one way to keep a page; a
+ * bookmark control that silently does nothing would break that promise.
+ */
+export function capabilities(): Capabilities {
+  const scoped = api as Partial<typeof chrome> | undefined;
+  return {
+    bookmarks: typeof scoped?.bookmarks?.create === 'function',
+    notifications: typeof scoped?.notifications?.create === 'function',
+    uninstallSelf: typeof scoped?.management?.uninstallSelf === 'function',
+  };
 }
 
 /** Upper bound on enumerate-and-forget passes; up to 25 entries each. */

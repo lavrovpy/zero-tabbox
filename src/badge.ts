@@ -20,7 +20,7 @@
  *     whole message.
  */
 import { initI18n, t } from './i18n';
-import { api } from './platform';
+import { api, capabilities } from './platform';
 
 /** Id of the pre-cutoff notification, fixed so a second notice replaces the first. */
 const NOTICE_ID = 'zero-tabbox-notice';
@@ -100,6 +100,8 @@ export async function showNoticeNotification(
   cutoffHhMm: string,
   minutesAhead: number,
 ): Promise<void> {
+  // Safari has no notifications API; the settings page says so (design.md D16).
+  if (!capabilities().notifications) return;
   const minutes = Math.max(0, Math.round(minutesAhead));
   try {
     await initI18n();

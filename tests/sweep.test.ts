@@ -82,6 +82,7 @@ const { store, mockApi } = (() => {
 mock.module('../src/platform', () => ({
   api: mockApi as unknown as typeof chrome,
   isFirefox: () => false,
+  capabilities: () => ({ bookmarks: true, notifications: true, uninstallSelf: true }),
   forgetClosed: (since?: number) => {
     store.forgetSince.push(since);
     return Promise.resolve();

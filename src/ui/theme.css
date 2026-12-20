@@ -771,6 +771,11 @@ button {
  * so the border and the knob carry the state with it — and the position
  * change means the state is never signalled by color alone.
  */
+.switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .switch:checked {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);

@@ -1,7 +1,7 @@
 /**
  * Build script for zero-tabbox.
  *
- *   bun ./build.mjs --browser=chrome --browser=firefox [--watch]
+ *   bun ./build.mjs --browser=chrome --browser=firefox --browser=safari [--watch]
  *
  * For each requested browser it:
  *   1. bundles the four TypeScript entry points with Bun.build into dist/<browser>/,
@@ -10,7 +10,7 @@
  *   3. writes dist/<browser>/manifest.json from src/manifest.base.json plus the
  *      per-browser overlay below (design.md D1).
  *
- * Output layout (identical for both browsers apart from the manifest):
+ * Output layout (identical for every browser apart from the manifest):
  *   dist/<browser>/background.js
  *   dist/<browser>/ui/{popup,options,onboarding}.{html,js}
  *   dist/<browser>/ui/theme.css
@@ -27,7 +27,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 
-const BROWSERS = ['chrome', 'firefox'];
+const BROWSERS = ['chrome', 'firefox', 'safari'];
 
 /**
  * Minimum platform versions, kept in one place because they are load-bearing:
@@ -51,6 +51,19 @@ const MIN_FIREFOX = '140.0';
  * unless the Android floor is stated separately.
  */
 const MIN_FIREFOX_ANDROID = '142.0';
+/**
+ * Safari 17 is the first to let the user grant an extension private-browsing
+ * access (manifest `incognito`); below it the README's private-window rules
+ * cannot hold. Everything else the extension uses is older (design.md D16).
+ */
+const MIN_SAFARI = '17.0';
+
+/**
+ * Permissions Safari does not implement (design.md D16). Declaring them only
+ * earns a warning from the Xcode packager and promises the user something the
+ * browser will not do, so the Safari manifest leaves them out.
+ */
+const SAFARI_UNSUPPORTED_PERMISSIONS = ['bookmarks', 'notifications'];
 
 /** Stable AMO add-on id. MV3 submissions to AMO require an explicit id. */
 const GECKO_ID = 'zero-tabbox@lavrov.dev';
@@ -86,6 +99,19 @@ const OVERLAYS = {
       },
       gecko_android: { strict_min_version: MIN_FIREFOX_ANDROID },
     },
+  }),
+  // The extension half of the Safari app; scripts/safari-app.mjs wraps it in
+  // the Xcode project Safari requires. Safari takes either background shape;
+  // Apple recommends the service worker for parity with Chrome.
+  safari: (base) => ({
+    background: { service_worker: 'background.js' },
+    // Safari opens options in a tab regardless, and grants private-window
+    // access from its own settings rather than the manifest; the packager
+    // flags both keys as unsupported, so they are dropped rather than ignored.
+    options_ui: { page: base.options_ui.page },
+    incognito: undefined,
+    permissions: base.permissions.filter((p) => !SAFARI_UNSUPPORTED_PERMISSIONS.includes(p)),
+    browser_specific_settings: { safari: { strict_min_version: MIN_SAFARI } },
   }),
 };
 
@@ -158,7 +184,7 @@ async function bundle(browser) {
     root: SRC,
     outdir: join(DIST, browser),
     // IIFE keeps the Firefox event page on a classic script and lets the Chrome
-    // service worker skip `"type": "module"` — one output shape for both.
+    // service worker skip `"type": "module"` — one output shape for every target.
     format: 'iife',
     target: 'browser',
     // No build-time browser define on purpose: platform.ts detects the browser
