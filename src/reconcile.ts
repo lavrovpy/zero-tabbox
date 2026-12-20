@@ -18,6 +18,7 @@
  * a fake clock and fake storage without a browser (tests/reconcile.test.ts).
  */
 import { clearBadge, setCountdownBadge, showNoticeNotification } from './badge';
+import { now } from './clock';
 import { cutoffInstant, latestElapsedCutoff, nextOccurrence } from './cutoff';
 import { api, createAlarm, createRepeatingAlarm } from './platform';
 import { getLastAutoCutoffId, getSettings, isAccepted, setLastAutoCutoffId } from './storage';
@@ -137,7 +138,7 @@ export interface ReconcileDeps {
 
 /** The browser-backed dependency set used everywhere outside tests. */
 export const defaultDeps: ReconcileDeps = {
-  now: () => new Date(),
+  now,
   isAccepted,
   getSettings,
   getLastAutoCutoffId,

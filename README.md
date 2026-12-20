@@ -195,10 +195,23 @@ theme setting.
 
 The tests cover the parts that are pure logic and would be miserable to verify
 by hand — the cutoff arithmetic (including DST transitions and midnight wrap),
-storage validation, the idempotency rules, and the badge. Anything that needs a
-real browser — the sweep across several windows, pinned-tab consolidation,
-private windows, the startup catch-up with session restore, theming — has to
-be walked through by a person against the scenarios in the spec files.
+storage validation, the idempotency rules, and the badge.
+
+`bun run test:e2e` loads the built extension into a real Chrome for Testing
+and a real Firefox and checks the schedule end to end: a cutoff fired by the
+real alarm, a cutoff missed across a browser restart, the settle pass, the D15
+"let it go" rule, the consent gate, and the badge countdown with the background
+stopped and re-woken by its alarms. It is not part of `bun run test` — it takes
+about three minutes, because it waits for real cutoffs. Chrome for Testing is
+found in Playwright's cache or at `CHROME_PATH`
+(`export CHROME_PATH="$(bunx @puppeteer/browsers install chrome@stable --path ~/.cache/chrome-for-testing --format '{{path}}')"`
+fetches one and points the tests at it); Firefox at
+`/Applications/Firefox.app` or `FIREFOX_PATH`. `E2E_BROWSERS=chrome` runs one
+browser, `E2E_HEADED=1` shows the windows. What is real in those runs, and
+what is stood in for, is in [`e2e/README.md`](e2e/README.md).
+
+Pinned-tab consolidation, private windows and theming are still walked through
+by a person against the scenarios in the spec files.
 
 ## License
 

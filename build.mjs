@@ -20,7 +20,7 @@
  *   dist/<browser>/manifest.json
  */
 import { cpSync, mkdirSync, readFileSync, rmSync, watch as fsWatch, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -132,31 +132,42 @@ function parseArgs(argv) {
   return {
     browsers: browsers.length > 0 ? browsers : BROWSERS,
     watch: argv.includes('--watch'),
+    e2e: argv.includes('--e2e'),
   };
 }
 
-function writeManifest(browser) {
+/**
+ * `--e2e` builds into dist/e2e-<browser> with the test clock seam compiled in
+ * (src/clock.ts). dist/<browser> never carries it: the define below folds the
+ * seam's branch to dead code, and Bun drops it from the bundle.
+ */
+function outDir(browser, e2e) {
+  return join(DIST, e2e ? `e2e-${browser}` : browser);
+}
+
+function writeManifest(browser, out) {
   const base = JSON.parse(readFileSync(join(SRC, 'manifest.base.json'), 'utf8'));
   const manifest = { ...base, ...OVERLAYS[browser](base) };
   writeFileSync(
-    join(DIST, browser, 'manifest.json'),
+    join(out, 'manifest.json'),
     `${JSON.stringify(manifest, null, 2)}\n`,
   );
 }
 
-function copyStatic(browser) {
+function copyStatic(out) {
   for (const [from, to] of STATIC_ASSETS) {
-    const target = join(DIST, browser, to);
+    const target = join(out, to);
     mkdirSync(dirname(target), { recursive: true });
     cpSync(from, target, { recursive: true });
   }
 }
 
-async function bundle(browser) {
+async function bundle(browser, out, e2e) {
   const result = await Bun.build({
     entrypoints: ENTRY_POINTS,
     root: SRC,
-    outdir: join(DIST, browser),
+    outdir: out,
+    define: { 'process.env.ZT_E2E_CLOCK': JSON.stringify(e2e ? '1' : '0') },
     // IIFE keeps the Firefox event page on a classic script and lets the Chrome
     // service worker skip `"type": "module"` — one output shape for both.
     format: 'iife',
@@ -183,13 +194,14 @@ async function bundle(browser) {
  * output of a file that was renamed in src/, which the next one-shot
  * `bun run build` (clean: true) clears.
  */
-async function buildOnce(browser, { clean = true } = {}) {
-  if (clean) rmSync(join(DIST, browser), { recursive: true, force: true });
-  mkdirSync(join(DIST, browser), { recursive: true });
-  await bundle(browser);
-  copyStatic(browser);
-  writeManifest(browser);
-  console.log(`built dist/${browser}`);
+async function buildOnce(browser, { clean = true, e2e = false } = {}) {
+  const out = outDir(browser, e2e);
+  if (clean) rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  await bundle(browser, out, e2e);
+  copyStatic(out);
+  writeManifest(browser, out);
+  console.log(`built ${relative(ROOT, out)}`);
 }
 
 /**
@@ -199,7 +211,7 @@ async function buildOnce(browser, { clean = true } = {}) {
  * on every event is what keeps `bun run watch` correct when an .html/.css file
  * changes.
  */
-function watch(browsers) {
+function watch(browsers, e2e) {
   let timer;
   let building = false;
   let dirty = false;
@@ -211,7 +223,7 @@ function watch(browsers) {
     }
     building = true;
     try {
-      for (const browser of browsers) await buildOnce(browser, { clean: false });
+      for (const browser of browsers) await buildOnce(browser, { clean: false, e2e });
     } catch (error) {
       console.error(error);
     }
@@ -231,13 +243,13 @@ function watch(browsers) {
   for (const dir of [SRC, join(ROOT, 'icons'), join(ROOT, '_locales')]) {
     fsWatch(dir, { recursive: true }, schedule);
   }
-  console.log(`watching ${browsers.map((b) => `dist/${b}`).join(', ')}`);
+  console.log(`watching ${browsers.map((b) => relative(ROOT, outDir(b, e2e))).join(', ')}`);
 }
 
-const { browsers, watch: isWatch } = parseArgs(process.argv.slice(2));
+const { browsers, watch: isWatch, e2e } = parseArgs(process.argv.slice(2));
 for (const browser of browsers) {
-  await buildOnce(browser);
+  await buildOnce(browser, { e2e });
 }
 if (isWatch) {
-  watch(browsers);
+  watch(browsers, e2e);
 }
