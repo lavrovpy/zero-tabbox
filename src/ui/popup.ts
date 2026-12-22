@@ -23,7 +23,7 @@
 import { atRiskTabs, bookmarkAtRiskTabs, bookmarkableTabs } from '../bookmarks';
 import { nextOccurrence } from '../cutoff';
 import { localize, t } from '../i18n';
-import { api } from '../platform';
+import { api, capabilities } from '../platform';
 import { getLastSweep, getSettings } from '../storage';
 import type { LastSweep, Message, Settings } from '../types';
 import { el } from './dom';
@@ -52,6 +52,7 @@ const openOptions = el<HTMLAnchorElement>('open-options');
 const bookmarkAll = el<HTMLButtonElement>('bookmark-all');
 const bookmarkAllLabel = el<HTMLSpanElement>('bookmark-all-label');
 const bookmarkSaved = el<HTMLParagraphElement>('bookmark-saved');
+const bookmarkUnavailable = el<HTMLParagraphElement>('bookmark-unavailable');
 const bookmarkFolder = el<HTMLSpanElement>('bookmark-folder');
 const endDayNow = el<HTMLButtonElement>('end-day-now');
 const sweptCount = el<HTMLSpanElement>('swept-count');
@@ -208,6 +209,11 @@ async function showLive(): Promise<void> {
     etaTimer = setInterval(() => renderEta(settings, next), 1000);
   }
 
+  // No bookmarks API: the button stays on screen, disabled, with the reason
+  // under it, so the user learns before the cutoff that nothing will be kept.
+  const canBookmark = capabilities().bookmarks;
+  bookmarkUnavailable.hidden = canBookmark;
+
   // What is at stake: the tabs the next sweep would close. The button counts a
   // different set — private tabs are swept but never bookmarked — so with a
   // private window open the two numbers legitimately disagree, and each has to
@@ -221,13 +227,16 @@ async function showLive(): Promise<void> {
     const count = atRisk.length;
     const saveableCount = saveable.length;
     atRiskLine.textContent = t('popupTabsAtRisk', { count });
-    bookmarkAllLabel.textContent = t('popupBookmarkAll', { count: saveableCount });
+    bookmarkAllLabel.textContent = canBookmark
+      ? t('popupBookmarkAll', { count: saveableCount })
+      : t('popupBookmarkAllTabs');
     bookmarkAll.hidden = bookmarkedThisSession;
-    bookmarkAll.disabled = saveableCount === 0;
+    bookmarkAll.disabled = !canBookmark || saveableCount === 0;
   } catch {
     atRiskLine.textContent = t('popupTabsCloseAt');
     bookmarkAllLabel.textContent = t('popupBookmarkAllTabs');
     bookmarkAll.hidden = bookmarkedThisSession;
+    bookmarkAll.disabled = !canBookmark;
   }
 }
 

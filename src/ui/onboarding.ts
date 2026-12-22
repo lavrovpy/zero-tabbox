@@ -12,7 +12,7 @@
  * (disabling requires the "management" permission, which we don't ask for).
  */
 import { localize, t } from '../i18n';
-import { api } from '../platform';
+import { api, capabilities } from '../platform';
 import { getSettings, markAccepted } from '../storage';
 import { DEFAULT_SETTINGS } from '../types';
 import { el } from './dom';
@@ -23,6 +23,12 @@ const DEFAULT_CUTOFF = DEFAULT_SETTINGS.cutoffs[0] ?? '18:00';
 const accept = el<HTMLButtonElement>('accept');
 const pickTime = el<HTMLButtonElement>('pick-time');
 const decline = el<HTMLButtonElement>('decline');
+const declineManual = el<HTMLParagraphElement>('decline-manual');
+
+if (!capabilities().uninstallSelf) {
+  decline.hidden = true;
+  declineManual.hidden = false;
+}
 
 /** Closes this page's own tab; falls back to `window.close` if the API balks. */
 async function closeSelf(): Promise<void> {

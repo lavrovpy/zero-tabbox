@@ -93,6 +93,9 @@
   "popupSavedTo": {
     "message": "Saved to"
   },
+  "popupBookmarkUnavailable": {
+    "message": "Bookmarking is unavailable in this browser. Bookmark a page yourself before the cutoff if you want to keep it."
+  },
   "popupEndDayNow": {
     "message": "End day now"
   },
@@ -292,11 +295,17 @@
   "optionsNotifyHint": {
     "message": "One notification when the countdown starts. No snooze."
   },
+  "optionsNotifyUnavailable": {
+    "message": "Unavailable: this browser gives extensions no system notifications. The toolbar badge still counts down."
+  },
   "optionsAutoBookmarkLabel": {
     "message": "Bookmark everything first"
   },
   "optionsAutoBookmarkHint": {
     "message": "Writes every open tab to a dated bookmarks folder, then sweeps."
+  },
+  "optionsAutoBookmarkUnavailable": {
+    "message": "Unavailable: this browser gives extensions no access to bookmarks. Bookmark pages yourself before the cutoff."
   },
   "optionsKeepPinnedLabel": {
     "message": "Keep pinned tabs"
@@ -381,6 +390,9 @@
   },
   "onboardingDecline": {
     "message": "I don't want this — uninstall the extension"
+  },
+  "onboardingDeclineManual": {
+    "message": "Don't want this? Remove zero-tabbox in your browser's extension settings."
   },
   "noticeTitle": {
     "message": "All tabs close at $TIME$",

@@ -93,9 +93,13 @@
             <label class="label" for="notify" data-i18n="optionsNotifyLabel">
               System notification
             </label>
-            <span class="hint" data-i18n="optionsNotifyHint">
+            <span id="notify-hint" class="hint" data-i18n="optionsNotifyHint">
               One notification when the countdown starts. No snooze.
             </span>
+            <!-- Swapped in for the hint above where the browser has no
+                 notifications API (Safari, design.md D16). -->
+            <span id="notify-unavailable" class="hint" hidden
+                  data-i18n="optionsNotifyUnavailable">Unavailable in this browser.</span>
           </span>
           <input id="notify" class="switch" type="checkbox" role="switch" />
         </div>
@@ -107,9 +111,11 @@
             <label class="label" for="auto-bookmark" data-i18n="optionsAutoBookmarkLabel">
               Bookmark everything first
             </label>
-            <span class="hint hint-wide" data-i18n="optionsAutoBookmarkHint">
+            <span id="auto-bookmark-hint" class="hint hint-wide" data-i18n="optionsAutoBookmarkHint">
               Writes every open tab to a dated bookmarks folder, then sweeps.
             </span>
+            <span id="auto-bookmark-unavailable" class="hint hint-wide" hidden
+                  data-i18n="optionsAutoBookmarkUnavailable">Unavailable in this browser.</span>
           </span>
           <input id="auto-bookmark" class="switch" type="checkbox" role="switch" />
         </div>

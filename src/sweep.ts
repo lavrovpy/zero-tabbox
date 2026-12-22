@@ -7,7 +7,7 @@
  */
 import { clearBadge, setClosedBadge } from './badge';
 import { bookmarkAtRiskTabs } from './bookmarks';
-import { api, forgetClosed } from './platform';
+import { api, capabilities, forgetClosed } from './platform';
 import { bumpStats, getLastSweep, getSettings, setLastSweep } from './storage';
 import type { SweepReason } from './types';
 
@@ -119,8 +119,10 @@ export async function sweep(
   // The opt-in "Bookmark everything first" (design.md D12) runs before any tab
   // is touched, so the saved set is exactly the set about to be closed. A
   // bookmarking failure is logged, not fatal: the sweep stays unavoidable.
+  // Without a bookmarks API (Safari) the settings page shows the option as
+  // unavailable, so skipping it here is what the user was told would happen.
   let bookmarked = options.alreadyBookmarked === true;
-  if (settings.autoBookmark) {
+  if (settings.autoBookmark && capabilities().bookmarks) {
     try {
       await bookmarkAtRiskTabs(settings.keepPinned, new Date(), { exceptWindowId: cleanWindowId });
       bookmarked = true;

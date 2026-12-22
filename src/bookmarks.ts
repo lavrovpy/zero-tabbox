@@ -14,7 +14,7 @@
  *     enabled. Nothing is bookmarked silently.
  */
 import { localDateStamp } from './cutoff';
-import { api } from './platform';
+import { api, capabilities } from './platform';
 
 /** What a bookmark-all run wrote. */
 export interface BookmarkAllResult {
@@ -42,11 +42,14 @@ export interface AtRiskTab {
  * Not the set "Bookmark all" writes; that is {@link bookmarkableTabs}.
  *
  * Tabs without a URL (still loading, or restricted pages the API redacts) are
- * excluded: they cannot be bookmarked, and with the `tabs` permission granted
- * they do not occur in practice.
+ * excluded where bookmarking exists: they cannot be bookmarked, and with the
+ * `tabs` permission granted they do not occur in practice. Where it does not
+ * (Safari, design.md D16) every tab counts: Safari blanks `url` without host
+ * permissions, which the extension does not ask for, so filtering on it would
+ * report 0 tabs at risk while the sweep closes all of them.
  */
 export async function atRiskTabs(keepPinned: boolean): Promise<AtRiskTab[]> {
-  return collect(keepPinned, { includePrivate: true });
+  return collect(keepPinned, { includePrivate: true, requireUrl: capabilities().bookmarks });
 }
 
 /**
@@ -66,13 +69,13 @@ export async function atRiskTabs(keepPinned: boolean): Promise<AtRiskTab[]> {
  * closes more tabs than "Bookmark all" can save.
  */
 export async function bookmarkableTabs(keepPinned: boolean): Promise<AtRiskTab[]> {
-  return collect(keepPinned, { includePrivate: false });
+  return collect(keepPinned, { includePrivate: false, requireUrl: true });
 }
 
 /** Shared enumeration behind {@link atRiskTabs} and {@link bookmarkableTabs}. */
 async function collect(
   keepPinned: boolean,
-  options: { includePrivate: boolean; exceptWindowId?: number | undefined },
+  options: { includePrivate: boolean; requireUrl: boolean; exceptWindowId?: number | undefined },
 ): Promise<AtRiskTab[]> {
   const windows = await api.windows.getAll({ populate: true, windowTypes: ['normal'] });
   const tabs: AtRiskTab[] = [];
@@ -81,8 +84,9 @@ async function collect(
     if (options.exceptWindowId !== undefined && window.id === options.exceptWindowId) continue;
     for (const tab of window.tabs ?? []) {
       if (keepPinned && tab.pinned) continue;
-      if (!tab.url) continue;
-      tabs.push({ title: tab.title || tab.url, url: tab.url });
+      const url = tab.url ?? '';
+      if (options.requireUrl && !url) continue;
+      tabs.push({ title: tab.title || url, url });
     }
   }
   return tabs;
@@ -134,6 +138,7 @@ export async function bookmarkAtRiskTabs(
 ): Promise<BookmarkAllResult> {
   const tabs = await collect(keepPinned, {
     includePrivate: false,
+    requireUrl: true,
     exceptWindowId: options.exceptWindowId,
   });
   const day = localDateStamp(now);

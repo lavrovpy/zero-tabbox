@@ -20,7 +20,7 @@
  * reloading — see {@link relocalize}.
  */
 import { activeLocale, localeTag, localize, resolveLocale, t } from '../i18n';
-import { api } from '../platform';
+import { api, capabilities } from '../platform';
 import {
   InvalidCutoffsError,
   getLastSweep,
@@ -55,6 +55,10 @@ const noticeOptions = el<HTMLDivElement>('notice-options');
 const noticeSummary = el<HTMLSpanElement>('notice-summary');
 const notifyInput = el<HTMLInputElement>('notify');
 const autoBookmarkInput = el<HTMLInputElement>('auto-bookmark');
+const notifyHint = el<HTMLSpanElement>('notify-hint');
+const notifyUnavailable = el<HTMLSpanElement>('notify-unavailable');
+const autoBookmarkHint = el<HTMLSpanElement>('auto-bookmark-hint');
+const autoBookmarkUnavailable = el<HTMLSpanElement>('auto-bookmark-unavailable');
 const keepPinnedInput = el<HTMLInputElement>('keep-pinned');
 const localeSelect = el<HTMLSelectElement>('locale');
 const statLast = el<HTMLElement>('stat-last');
@@ -150,8 +154,10 @@ function readForm(cutoffs: string[], noticeMinutes: number): Settings | null {
   return {
     cutoffs,
     noticeMinutes,
-    notify: notifyInput.checked,
-    autoBookmark: autoBookmarkInput.checked,
+    // A disabled switch is shown off, but saving an unrelated edit must not
+    // overwrite the stored preference with that display state.
+    notify: notifyInput.disabled ? saved.notify : notifyInput.checked,
+    autoBookmark: autoBookmarkInput.disabled ? saved.autoBookmark : autoBookmarkInput.checked,
     keepPinned: keepPinnedInput.checked,
     locale: selectedLocale(),
   };
@@ -441,19 +447,39 @@ async function renderStats(): Promise<void> {
 
 // --------------------------------------------------------------------- init
 
+/**
+ * Disables the switches whose API this browser lacks (Safari, design.md D16)
+ * and shows the reason in place of their usual hint.
+ */
+function markUnavailable(): void {
+  const can = capabilities();
+  const rows: [boolean, HTMLInputElement, HTMLElement, HTMLElement][] = [
+    [can.notifications, notifyInput, notifyHint, notifyUnavailable],
+    [can.bookmarks, autoBookmarkInput, autoBookmarkHint, autoBookmarkUnavailable],
+  ];
+  for (const [available, input, hint, reason] of rows) {
+    if (available) continue;
+    input.disabled = true;
+    hint.hidden = true;
+    reason.hidden = false;
+  }
+}
+
 async function init(): Promise<void> {
   // Started before `localize()` is awaited so the two storage round trips
   // overlap; `localize()` is what un-hides the body, so serialising them would
   // just add a beat of blank page.
   const settings = getSettings().catch(() => freshSettings());
+  markUnavailable();
   await localize();
   saved = await settings;
 
   buildNoticePicker();
   renderCutoffs(saved.cutoffs);
   renderNotice();
-  notifyInput.checked = saved.notify;
-  autoBookmarkInput.checked = saved.autoBookmark;
+  // A disabled switch shows off: the browser will not do it, whatever is stored.
+  notifyInput.checked = saved.notify && !notifyInput.disabled;
+  autoBookmarkInput.checked = saved.autoBookmark && !autoBookmarkInput.disabled;
   keepPinnedInput.checked = saved.keepPinned;
   localeSelect.value = saved.locale;
 

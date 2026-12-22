@@ -9,10 +9,12 @@
     "bun": ">=1.3"
   },
   "scripts": {
-    "build": "bun ./build.mjs --browser=chrome --browser=firefox",
+    "build": "bun ./build.mjs --browser=chrome --browser=firefox --browser=safari",
     "build:chrome": "bun ./build.mjs --browser=chrome",
     "build:firefox": "bun ./build.mjs --browser=firefox",
-    "watch": "bun ./build.mjs --browser=chrome --browser=firefox --watch",
+    "build:safari": "bun ./build.mjs --browser=safari",
+    "safari:app": "bun scripts/safari-app.mjs",
+    "watch": "bun ./build.mjs --browser=chrome --browser=firefox --browser=safari --watch",
     "icons": "bun scripts/make-icons.mjs",
     "package": "bun scripts/package.mjs",
     "store:capture": "bun store/capture.mjs",

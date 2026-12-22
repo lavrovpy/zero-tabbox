@@ -22,7 +22,7 @@ Greenfield WebExtension. The README states the product contract and motivation. 
 - Defeating browser history or the browser's own "recently closed" on Chrome (impossible via API; documented as a known backdoor).
 - Cross-device schedule sync.
 - Any UI beyond popup + options page.
-- Safari support in this change (requires an Xcode wrapper app; revisit later).
+- Publishing for Safari (needs a paid Apple Developer membership and the App Store). A local, unsigned Safari build exists; see D16.
 
 ## Decisions
 
@@ -187,11 +187,37 @@ Restored tabs are expected to carry their `lastAccessed` over from before the re
 
 Consequence for the contract: a cutoff skipped by disabling the extension is forgiven too if the user browses on, so the README's "the cutoffs you skipped are not forgiven" no longer holds once an hour has passed. Accepted: the tool is a habit, not a parental control, and a surprise sweep of today's work costs more trust than the backdoor does. Alternatives rejected: a fixed age limit on catch-ups (cannot tell "laptop closed overnight", which must sweep in the morning, from "browser running but the sweep failed"); a heartbeat-written "last alive" timestamp (the extension cannot record anything while it is the part that failed); per-tab sparing during a catch-up (two kinds of sweep, and D8's rejection of telling restored tabs from new ones applies).
 
+### D16. Safari: a local build, with the missing APIs shown as unavailable
+Safari runs the extension from the same code, inside the macOS app that Safari requires every web extension to ship in. What follows was checked against MDN's browser-compat-data and Apple's Safari web extension documentation, and the app was built with Xcode 27.1 for Safari 27.2. The extension has not yet been run inside Safari: see "Not yet verified" below.
+
+| Contract point | Safari | What the Safari build does |
+|---|---|---|
+| `alarms` | Supported. `persistAcrossSessions` is not implemented ([webkit.org/b/327851](https://webkit.org/b/327851)). | Nothing new. `createAlarm` already probes for the flag and falls back, and `reconcile()` re-arms every alarm on each wake (D2), so it does not matter whether Safari keeps alarms across a restart. |
+| `tabs` / `windows`: enumerate, move, pin, close | Supported: `windows.getAll({populate, windowTypes})`, `tabs.remove/move/update/create`, `windows.create`. Safari blanks `tab.url` and `tab.title` unless the extension has host permission for the page. | The popup's at-risk count stops filtering on `url` when bookmarking is unavailable. Otherwise it would say 0 tabs while the sweep closes all of them. The sweep never read URLs. |
+| `bookmarks` | No API and no permission. | "Bookmark all" stays in the popup, disabled, with the reason under it. The "Bookmark everything first" switch is disabled, and its hint says why. The sweep skips auto-bookmarking explicitly, and the manifest drops the permission. On Safari the one way to keep a page is to bookmark it yourself (⌘D) before the cutoff, and the UI says so. |
+| `notifications` | No API. | The "System notification" switch is disabled, and its hint says so. The badge countdown still runs: `action.setBadgeText` is supported, and the extension sets no badge colour, which Safari would ignore anyway. |
+| `management.uninstallSelf` | No API. | Onboarding replaces the uninstall button with a sentence saying where to remove the extension. |
+| `runtime.onStartup`, session restore | `onStartup` is supported. Safari's "Safari opens with: all windows from last session" restores windows like Chrome's equivalent setting. | Nothing new. The catch-up and the settle pass (D8) run as on Chrome. |
+| `tab.lastAccessed` | Not implemented. | D15's staleness check has no evidence on Safari, so every catch-up sweeps. This is the same fallback as Chrome < 121. The heartbeat still repairs a dropped alarm within 15 min. |
+| `sessions` | No API. | `forgetClosed` stays a no-op (it only acts on Firefox). History › Reopen Last Closed Tab is a backdoor on Safari, as on Chrome. |
+| `incognito`, `options_ui.open_in_tab` | Safari ignores both. The user grants private-window access in Safari's own settings, and options always open in a tab. | Both keys are dropped from the Safari manifest so the packager does not warn about them. |
+
+How it is built: `build.mjs --browser=safari` writes `dist/safari`, and `scripts/safari-app.mjs` (`bun run safari:app`) regenerates the Xcode project with `xcrun safari-web-extension-packager` into the ignored `build/safari/`, then runs `xcodebuild` with an ad-hoc ("Sign to Run Locally") signature. The project references `dist/safari` instead of copying it. Optional APIs are found by `platform.capabilities()`, which checks whether each function exists, not which browser is running. Chrome and Firefox have all three APIs and take exactly the code paths they took before. A Safari release that adds one of them gets it without a code change.
+
+Rejected:
+- Committing the Xcode project. It is packager boilerplate plus a `project.pbxproj` full of generated object ids, so no reviewer can read a diff of it, and it would drift from the manifest that build.mjs owns.
+- Requesting `<all_urls>` host permission to get tab URLs back. Safari would then warn on every site that the extension can read and alter webpages, all for a number in the popup, and the extension's claim of no host permissions would stop being true.
+- A bookmark substitute kept in extension storage. That is the archive the contract refuses.
+- Hiding the bookmark controls instead of disabling them. The contract promises that bookmarking is the way to keep a page, so a Safari user has to see that it is missing here rather than assume it.
+
+Not yet verified (the Mac was locked when this was built, and loading an unsigned extension needs a person at the Safari settings): that Safari loads the extension and fires `onStartup` and alarms, whether alarms survive a Safari restart, whether `windows.getAll` reports tabs in Safari's tab groups, and whether `Alt+Shift+E` reaches the extension. The steps are in publishing.md "Safari".
+
 ## Risks / Trade-offs
 
 - [Chrome "Reopen closed tab" restores swept tabs for the rest of the session] → Documented limitation; on Firefox `forgetClosedTab` is called. Recommend the user restart the browser after the sweep if they care; the next-day catch-up sweep is unaffected because history-restored tabs are just tabs.
 - [Alarm fires late or not at all while device sleeps] → `reconcile()` on any wake-up event, including the 15 min heartbeat (D15); worst case the sweep happens at next browser start, unless the user has been using tabs since, in which case it is forgiven (D15).
 - [Firefox/Safari drop alarms on restart] → alarms are always re-armed from settings in `reconcile()`; never assumed to exist.
+- [Safari lacks `bookmarks`, `notifications` and `tab.lastAccessed`] → bookmarking and the notice are shown as unavailable, and every catch-up sweeps (D16).
 - [`beforeunload` dialog blocks a tab] → accepted; sweep recorded as done. Not adding force-close because that would need `chrome.debugger` or `chrome.tabs.remove` retries that still show the dialog.
 - [User disables the extension to dodge a cutoff] → Out of scope; the tool enforces a habit, it is not a parental control. Re-enabling within the hour still catches up; after an hour of browsing the cutoff is forgiven (D15).
 - [Background terminated mid-sweep] → `tabs.remove` is a single call; the browser completes it even if the background dies. Counters may be lost in that edge; acceptable (aggregate stats only).

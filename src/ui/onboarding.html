@@ -59,6 +59,11 @@
         <button id="decline" class="btn-plain" type="button" data-i18n="onboardingDecline">
           I don't want this — uninstall the extension
         </button>
+        <!-- Replaces the button where the browser cannot uninstall an extension
+             from script (Safari, design.md D16). -->
+        <p id="decline-manual" class="hint" hidden data-i18n="onboardingDeclineManual">
+          Don't want this? Remove zero-tabbox in your browser's extension settings.
+        </p>
       </div>
     </main>
     <script src="onboarding.js"></script>
